@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NAKAMIGOS/CLOAKS VOXEL LAB • VZero Arcade</title>
+<link rel="icon" href="docs/flag.svg">
+<link rel="stylesheet" href="src/style.css">
+<script defer src="src/engine.js"></script>
+<script defer src="src/motion.js"></script>
+<script defer src="src/glb.js"></script>
+<script defer src="src/kit.js"></script>
+<script defer src="src/render.js"></script>
+<script defer src="src/source.js"></script>
+<script defer src="src/app.js"></script>
+</head>
+<body>
+<header>
+  <img src="docs/vzero.png" width="106" alt="VZero Arcade">
+  <div class="brand"><h1>Voxel Lab</h1><span>Animation kit</span></div>
+  <button id="prompt">Agent prompt <span aria-hidden="true">↗</span></button>
+</header>
+<main>
+  <div class="preview">
+    <div class="screen">
+      <canvas id="stage" width="640" height="800" aria-label="Animated voxel character. Drag to turn or use the left and right arrow keys." tabindex="0"></canvas>
+      <div class="overlay"><b id="name">Workshop Bot</b><span id="info">Original demo</span></div>
+      <button id="reset" title="Reset rotation" aria-label="Reset rotation">↺</button>
+      <div class="foot">
+        <button id="play" aria-label="Pause">Ⅱ</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Frame position">
+        <output id="clock">0.0 / 4.0</output>
+      </div>
+    </div>
+  </div>
+  <div class="settings">
+    <section>
+      <h2><span>01</span> Pick a character</h2>
+      <div class="row" id="tabs" aria-label="Collection">
+        <button data-key="demo" aria-pressed="true">Demo</button>
+        <button data-key="nakamigos" aria-pressed="false">Nakamigos</button>
+        <button data-key="cloaks" aria-pressed="false">CLOAKS</button>
+      </div>
+      <p id="tip">Try the Workshop Bot offline, or select your collection to load your own character.</p>
+      <form id="holder" hidden>
+        <div class="row"><label class="field">ID <input id="token" required type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{1,5}" placeholder="0 – 19999"></label>
+        <button class="gold" id="load" disabled>Load character</button></div>
+        <label class="check"><input type="checkbox" id="allow"><span>I hold this character or have permission to animate it. <a id="terms" href="https://nakamigos.io/" target="_blank" rel="noopener noreferrer">Terms ↗</a></span></label>
+        <details id="local">
+          <summary>Use local PNG + metadata instead</summary>
+          <label>Original PNG <input type="file" id="picture" accept=".png,image/png"></label>
+          <label>Metadata <input type="file" id="metadata"></label>
+        </details>
+        <p id="network">Loads this ID from a community archive on GitHub. No wallet connection.</p>
+        <output id="error" role="alert"></output>
+      </form>
+      <details id="traits" hidden><summary>Character traits</summary><dl></dl></details>
+    </section>
+    <section>
+      <h2><span>02</span> Direct the scene</h2>
+      <div class="row">
+        <label class="control">Motion<select id="action">
+          <option value="idle">Idle</option><option value="walk">Walk</option><option value="run">Run</option>
+          <option value="jump">Jump</option><option value="wave">Wave</option><option selected value="disco">Disco</option>
+          <option value="robot">Robot</option><option value="shuffle">Shuffle</option><option value="bounce">Jump around</option>
+          <option value="twist">Twist</option><option value="running-man">Running man</option>
+        </select></label>
+        <label class="control">Camera<select id="camera"><option value="hero">Hero</option><option value="orbit">Orbit</option><option value="front">Front</option></select></label>
+        <label class="control narrow">Length<select id="seconds"><option value="2">2s</option><option selected value="4">4s</option><option value="6">6s</option><option value="10">10s</option></select></label>
+      </div>
+      <div class="row colors" id="colors"><span>Outfit</span><button class="swatch" aria-label="Original" title="Original" aria-pressed="true"></button><button class="swatch" data-dye="#ffcf19" title="Gold" aria-label="Gold"></button><button class="swatch" data-dye="#ff644e" title="Coral" aria-label="Coral"></button><button class="swatch" data-dye="#738afa" title="Blue" aria-label="Blue"></button><button class="swatch" data-dye="#5de2b0" title="Mint" aria-label="Mint"></button><button class="swatch" data-dye="#c69aff" title="Lilac" aria-label="Lilac"></button><button class="swatch" data-dye="#eff1ef" title="White" aria-label="White"></button></div>
+      <label id="hat" class="check" hidden><input id="cap" type="checkbox"> Backward black cap</label>
+    </section>
+    <section>
+      <h2><span>03</span> Save your take</h2>
+      <label class="check" id="permission" hidden><input id="export" type="checkbox"><span id="permit"></span></label>
+      <div class="row"><button class="gold" data-save="glb">Animated GLB ↓</button><button data-save="video">Save video ↓</button></div>
+      <div class="row"><button data-save="png">Still PNG ↓</button><button data-save="vox">Static VOX ↓</button></div>
+      <output id="status" aria-live="polite"></output>
+      <p>Drag to turn the preview. Camera moves appear in video. Open the GLB in Blender to edit motion.</p>
+    </section>
+  </div>
+</main>
+<footer><a href="https://github.com/VZeroArcade/NAKAMIGOS-CLOAKS-VOXEL-LAB" target="_blank" rel="noopener noreferrer">Get the kit on GitHub ↗</a> &nbsp; / &nbsp; VZero Arcade &nbsp; / &nbsp; Community edition 0.1 &nbsp; · &nbsp; Independent of HiFo Labs. Character rights stay with their respective owners.</footer>
+<dialog id="guide">
+  <h2>Direct with an agent</h2>
+  <p>Paste this prompt into your coding agent. It includes the GitHub link and your scene settings. Change the action or timing as you like.</p>
+  <textarea id="text" rows="8" readonly aria-label="Agent prompt"></textarea>
+  <div class="row"><button id="copy" class="gold">Copy prompt</button><button id="close">Close</button></div>
+  <p>Use your own agent and local tools. Your agent’s usual usage limits and costs apply.</p>
+</dialog>
+</body>
+</html>

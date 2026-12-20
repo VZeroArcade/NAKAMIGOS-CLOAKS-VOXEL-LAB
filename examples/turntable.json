@@ -1,0 +1,9 @@
+{
+  "camera": "orbit",
+  "width": 720,
+  "height": 900,
+  "fps": 24,
+  "shots": [
+    { "motion": "idle", "seconds": 6 }
+  ]
+}

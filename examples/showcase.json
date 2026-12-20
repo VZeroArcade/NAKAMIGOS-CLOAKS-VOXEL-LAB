@@ -1,0 +1,12 @@
+{
+  "camera": "hero",
+  "width": 720,
+  "height": 900,
+  "fps": 24,
+  "shots": [
+    { "motion": "wave", "seconds": 3 },
+    { "motion": "shuffle", "seconds": 2 },
+    { "motion": "jump", "seconds": 1.75 },
+    { "motion": "robot", "seconds": 2.25 }
+  ]
+}

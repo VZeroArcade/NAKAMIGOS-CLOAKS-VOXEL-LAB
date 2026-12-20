@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5IElbh7sY0nls0aH4JHPaCQm5zFMCIcZNkVyJ9SemtE='; style-src 'sha256-cK5rM8E6whSG9EfhXUm/35TGAll2+e5WRUcdI4hdjLc='; img-src data: blob:; connect-src https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NAKAMIGOS/CLOAKS VOXEL LAB • VZero Arcade</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMTAwZTIyIi8+PHBhdGggZmlsbD0iI2ZmZGExNiIgZD0iTTQgNGg4djhINHptMTYgMGg4djhoLTh6bS04IDhoOHY4aC04em0xNiAwaDh2OGgtOHpNNCAyMGg4djhINHptMTYgMGg4djhoLTh6bS04IDhoOHY4aC04em0xNiAwaDh2OGgtOHoiLz48L3N2Zz4K">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#f6f5f2;--gold:#ffda25;--border:#323441;--muted:#a6a9b9;font:15px/1.45 system-ui,sans-serif}
+body{margin:0;background:#0e0f14;color:var(--fg);min-height:100vh}
+header,main,footer{width:min(1060px,94%);margin:auto}
+header,.brand,.row,.check,.colors,.field,.foot,h2{display:flex;align-items:center}
+header{gap:20px;padding:18px 0;border-bottom:1px solid var(--border)}
+.brand{gap:14px;border-left:1px solid var(--border);padding-left:20px}
+h1,h2,p{margin:0}h1{font-weight:850;letter-spacing:-1px;font-size:26px}h2{gap:10px;font-size:18px;letter-spacing:-.45px;margin-bottom:14px}
+.brand span,h2 span,.overlay span,footer,#clock{font:12px ui-monospace,monospace}
+.brand span,h2 span{color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+#prompt{flex:none;margin-left:auto;min-height:36px;background:transparent}#prompt span{color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(363px,1fr);gap:26px;padding:26px 0}
+.preview{position:relative}.screen{position:sticky;top:12px;margin:auto;max-height:calc(100svh - 32px);max-width:100%;aspect-ratio:4/5;overflow:hidden;border:1px solid #3a3d48;border-radius:18px;background:#171a24}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.overlay{position:absolute;top:4%;left:5%;display:grid;pointer-events:none;text-shadow:0 1px 4px #0009;line-height:1.35}
+.overlay span{color:#c6cbdb;margin-top:4px}
+#reset{position:absolute;right:4%;top:3.5%;font-size:21px;background:#11131c99;border-radius:50%;width:40px;min-height:40px;padding:0}
+.foot{position:absolute;bottom:3.25%;left:5%;width:90%;gap:12px}
+.foot button{min-height:34px;width:36px;padding:0;background:#171923;border-color:#50515b;flex:none}
+#scrub{flex:1;width:30%;accent-color:var(--gold);cursor:pointer}#clock{color:#fff}
+.settings{display:flex;flex-direction:column;gap:12px}
+section,dialog{padding:21px;border-radius:16px;border:1px solid var(--border);background:#191b23}
+.row{gap:8px}.row+.row,.row+label,form,details,p,output:not(#clock):not(:empty){margin-top:12px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,.field,textarea{border:1px solid #373946;background:#242732;border-radius:9px;padding:0 12px;min-height:43px;min-width:0}
+button{cursor:pointer;flex:1;font-weight:650;font-size:14px;transition:background-color .15s}
+button:hover:not(:disabled){border-color:#c0c3d1;background:#303544}
+button[aria-pressed=true]:not(.swatch),button.gold{background:var(--gold);color:#151414;border-color:var(--gold)}
+button.gold:hover:not(:disabled),button[aria-pressed=true]:not(.swatch):hover{background:#ffe76e;color:#171717}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible,.field:focus-within{outline:2px solid #85c7ff;outline-offset:2px}
+p,.check,details,label,output{font-size:13px;color:var(--muted)}
+.field{width:40%;gap:9px;font-weight:650}.field input{background:none;border:0;min-width:0;outline:0;width:100%;color:var(--fg);font-size:16px}
+input[type=checkbox]{width:17px;height:17px;margin:1px 0 0;flex:none;accent-color:var(--gold)}
+.check{align-items:flex-start;gap:9px;cursor:pointer;color:#ced1dc}
+a,summary,output{color:var(--gold)}output{display:block}#error{color:#ff9d93}summary{cursor:pointer}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px}dd{text-align:right;color:#fff;margin:0}
+details label,details input{display:block;margin-top:6px;max-width:100%}
+.control{flex:1;min-width:0}.control:first-child{flex:1.3}.narrow{flex:.74}
+select{cursor:pointer;display:block;width:100%;margin-top:6px;color:white;font-size:14px;padding:0 6px}
+.colors{padding:7px 0 1px;gap:clamp(7px,1vw,13px);font-size:13px;color:var(--muted)}
+.colors span{margin-right:5px}
+.swatch{flex:none;width:24px;min-height:24px;padding:0;border:0;border-radius:50%;background:conic-gradient(#ff6152,#ffd935,#65e3b7,#7285ff,#ff6152)}
+#colors .swatch[aria-pressed=true],#colors .swatch:hover{outline:2px solid white;outline-offset:3px}
+#colors button:nth-of-type(2){background:#ffcf19}#colors button:nth-of-type(3){background:#ff644e}#colors button:nth-of-type(4){background:#738afa}#colors button:nth-of-type(5){background:#5de2b0}#colors button:nth-of-type(6){background:#c69aff}#colors button:nth-of-type(7){background:#eff1ef}
+#permission{margin-bottom:12px}
+footer{text-align:center;border-top:1px solid var(--border);line-height:1.55;color:#9297a9;padding:18px 0 25px}
+dialog{max-width:min(440px,91vw);color:var(--fg)}dialog::backdrop{background:#060612cf}textarea{width:100%;padding:12px;margin:15px 0;font-size:14px;resize:vertical}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  header,main,footer{width:min(94%,510px)}header{padding:13px 0;gap:10px}header img{width:84px}
+  .brand{padding-left:10px}.brand span{display:none}h1{font-size:21px}#prompt{font-size:12px;padding:0 8px}
+  main{grid-template-columns:1fr;gap:12px;padding:12px 0}.screen{position:relative;top:0;max-height:none;width:100%}
+  section{padding:17px}button{padding:0 6px;font-size:13px}.settings{gap:10px}
+  .colors{justify-content:space-between;gap:4px}.swatch{width:24px;min-height:24px}
+  .overlay{font-size:13px}.overlay span{font-size:10px}.foot{gap:7px;bottom:2%}#clock{font-size:11px}
+}
+@media(max-width:365px){header img{width:70px}#prompt span{display:none}h1{font-size:18px}.swatch{width:21px;min-height:21px}button{font-size:12px}.overlay{font-size:12px}}
+</style>
+
+
+
+
+
+
+
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" width="106" alt="VZero Arcade">
+  <div class="brand"><h1>Voxel Lab</h1><span>Animation kit</span></div>
+  <button id="prompt">Agent prompt <span aria-hidden="true">↗</span></button>
+</header>
+<main>
+  <div class="preview">
+    <div class="screen">
+      <canvas id="stage" width="640" height="800" aria-label="Animated voxel character. Drag to turn or use the left and right arrow keys." tabindex="0"></canvas>
+      <div class="overlay"><b id="name">Workshop Bot</b><span id="info">Original demo</span></div>
+      <button id="reset" title="Reset rotation" aria-label="Reset rotation">↺</button>
+      <div class="foot">
+        <button id="play" aria-label="Pause">Ⅱ</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Frame position">
+        <output id="clock">0.0 / 4.0</output>
+      </div>
+    </div>
+  </div>
+  <div class="settings">
+    <section>
+      <h2><span>01</span> Pick a character</h2>
+      <div class="row" id="tabs" aria-label="Collection">
+        <button data-key="demo" aria-pressed="true">Demo</button>
+        <button data-key="nakamigos" aria-pressed="false">Nakamigos</button>
+        <button data-key="cloaks" aria-pressed="false">CLOAKS</button>
+      </div>
+      <p id="tip">Try the Workshop Bot offline, or select your collection to load your own character.</p>
+      <form id="holder" hidden>
+        <div class="row"><label class="field">ID <input id="token" required type="text" maxlength="5" inputmode="numeric" pattern="[0-9]{1,5}" placeholder="0 – 19999"></label>
+        <button class="gold" id="load" disabled>Load character</button></div>
+        <label class="check"><input type="checkbox" id="allow"><span>I hold this character or have permission to animate it. <a id="terms" href="https://nakamigos.io/" target="_blank" rel="noopener noreferrer">Terms ↗</a></span></label>
+        <details id="local">
+          <summary>Use local PNG + metadata instead</summary>
+          <label>Original PNG <input type="file" id="picture" accept=".png,image/png"></label>
+          <label>Metadata <input type="file" id="metadata"></label>
+        </details>
+        <p id="network">Loads this ID from a community archive on GitHub. No wallet connection.</p>
+        <output id="error" role="alert"></output>
+      </form>
+      <details id="traits" hidden><summary>Character traits</summary><dl></dl></details>
+    </section>
+    <section>
+      <h2><span>02</span> Direct the scene</h2>
+      <div class="row">
+        <label class="control">Motion<select id="action">
+          <option value="idle">Idle</option><option value="walk">Walk</option><option value="run">Run</option>
+          <option value="jump">Jump</option><option value="wave">Wave</option><option selected value="disco">Disco</option>
+          <option value="robot">Robot</option><option value="shuffle">Shuffle</option><option value="bounce">Jump around</option>
+          <option value="twist">Twist</option><option value="running-man">Running man</option>
+        </select></label>
+        <label class="control">Camera<select id="camera"><option value="hero">Hero</option><option value="orbit">Orbit</option><option value="front">Front</option></select></label>
+        <label class="control narrow">Length<select id="seconds"><option value="2">2s</option><option selected value="4">4s</option><option value="6">6s</option><option value="10">10s</option></select></label>
+      </div>
+      <div class="row colors" id="colors"><span>Outfit</span><button class="swatch" aria-label="Original" title="Original" aria-pressed="true"></button><button class="swatch" data-dye="#ffcf19" title="Gold" aria-label="Gold"></button><button class="swatch" data-dye="#ff644e" title="Coral" aria-label="Coral"></button><button class="swatch" data-dye="#738afa" title="Blue" aria-label="Blue"></button><button class="swatch" data-dye="#5de2b0" title="Mint" aria-label="Mint"></button><button class="swatch" data-dye="#c69aff" title="Lilac" aria-label="Lilac"></button><button class="swatch" data-dye="#eff1ef" title="White" aria-label="White"></button></div>
+      <label id="hat" class="check" hidden><input id="cap" type="checkbox"> Backward black cap</label>
+    </section>
+    <section>
+      <h2><span>03</span> Save your take</h2>
+      <label class="check" id="permission" hidden><input id="export" type="checkbox"><span id="permit"></span></label>
+      <div class="row"><button class="gold" data-save="glb">Animated GLB ↓</button><button data-save="video">Save video ↓</button></div>
+      <div class="row"><button data-save="png">Still PNG ↓</button><button data-save="vox">Static VOX ↓</button></div>
+      <output id="status" aria-live="polite"></output>
+      <p>Drag to turn the preview. Camera moves appear in video. Open the GLB in Blender to edit motion.</p>
+    </section>
+  </div>
+</main>
+<footer><a href="https://github.com/VZeroArcade/NAKAMIGOS-CLOAKS-VOXEL-LAB" target="_blank" rel="noopener noreferrer">Get the kit on GitHub ↗</a> &nbsp; / &nbsp; VZero Arcade &nbsp; / &nbsp; Community edition 0.1 &nbsp; · &nbsp; Independent of HiFo Labs. Character rights stay with their respective owners.</footer>
+<dialog id="guide">
+  <h2>Direct with an agent</h2>
+  <p>Paste this prompt into your coding agent. It includes the GitHub link and your scene settings. Change the action or timing as you like.</p>
+  <textarea id="text" rows="8" readonly aria-label="Agent prompt"></textarea>
+  <div class="row"><button id="copy" class="gold">Copy prompt</button><button id="close">Close</button></div>
+  <p>Use your own agent and local tools. Your agent’s usual usage limits and costs apply.</p>
+</dialog>
+<script>// MIT • VZero Arcade. Front pixels are lifted from the token's 24 by 24 grid.
+// Column depth, hidden faces, waist and lower limbs are inferred.
+function tint(c,f){return '#'+c.slice(1).match(/../g).map(v=>Math.min(255,Math.round(parseInt(v,16)*f)).toString(16).padStart(2,'0')).join('')}
+function mask(pix,cl){
+ if(!cl)return pix.map(c=>c!=='#79a4f9')
+ // Remove the three stat bars and edge-connected ambient glow.
+ const rgb=pix.map(c=>parseInt(c.slice(1),16))
+ function near(a,b,n){return Math.abs((a>>16)-(b>>16))<=n&&Math.abs((a>>8&255)-(b>>8&255))<=n&&Math.abs((a&255)-(b&255))<=n}
+ let keep=new Uint8Array(576).fill(1),stack=[]
+ for(let i=0;i<576;i++){
+  if(i%24<4&&i<72)keep[i]=0
+  else if(rgb[i]===0x5b6170){stack.push(i);keep[i]=0}
+ }
+ while(stack.length){
+  let i=stack.pop()
+  for(let j of [i-24,i+24,i-1,i+1]){
+   if(!keep[j]||Math.abs(j%24-i%24)>1)continue
+   if(near(rgb[j],0x5b6170,26)&&near(rgb[i],rgb[j],8)){stack.push(j);keep[j]=0}
+  }
+ }
+ return keep
+}
+// Keep the unmodified reference portrait. Remove the original accessory strip
+// before constructing a grip and a full 3D item in the arm's coordinate space.
+function surface(t,source){
+ const cl='Power/Strength' in t,active=mask(source,cl),pix=source.slice()
+ const held=cl&&/^(Sword |Potion |Scythe)/.test(t.Accessory||'')?t.Accessory:null
+ if(held)for(let row=8;row<24;row++)
+  for(let x=20;x<24;x++)active[row*24+x]=0
+ // The pale smoke is a preview effect, never solid head geometry.
+ if(!cl&&t.Smoke==='Cig')for(const y of [4,6,8,9,10,11]){
+  const i=y*24+17
+  if(source[i]==='#a2b5da')active[i]=false
+ }
+ // The portrait shows the Spartan plume in profile. Remove it before
+ // cleaning the outline so the exposed helmet rim borrows gold, not red.
+ const spartan=!cl&&t['Hat/Helmet']==='Spartan Helmet'
+ if(spartan)for(let i=0;i<12*24;i++){
+  if(spartanReds.includes(source[i]))active[i]=false
+ }
+ const dark=c=>{let v=parseInt(c.slice(1),16);return cl?Math.max(v>>16,v>>8&255,v&255)<=24:v===0}
+ // Only remove exterior ink. Sample the adjacent material on the inside
+ // of the silhouette without editing eyes, interior seams or facial features.
+ for(let i=0;i<576;i++){
+  if(!active[i]||!dark(source[i]))continue
+  const x=i%24,y=i/24|0,dx=x<12?1:-1
+  let dirs=[]
+  if(!active[i-dx])dirs.push(dx)
+  if(!active[i-24])dirs.push(24)
+  if(y<23&&!active[i+24])dirs.push(-24)
+  if(!dirs.length)continue
+  for(const step of [...dirs,dx,24,-24]){
+   let j=i+step
+   if(!active[j]||dark(source[j]))continue
+   if(t.Smoke==="Cig"&&j>=326&&j<=329)continue
+   if(y<17&&step===24&&y>=15)continue
+   pix[i]=source[j];break
+  }
+ }
+ // Remove only the residual dark outline next to the pink Balloon cheek.
+ const cheek=13*24+15
+ if(t.Type==='Balloon'&&source[cheek]==='#2e071c'&&source[cheek-1]==='#ff009f')
+  pix[cheek]=source[cheek-1]
+ // #3648 has no garment pixels below the head. The two scalloped corners
+ // have no light neighbor for the ordinary edge sampler. Keep the eyes.
+ const floatingHead=!cl&&t.Type==='Ghost'&&!active.slice(17*24).some(Boolean)
+ if(floatingHead)for(let i=0;i<active.length;i++){
+  if(active[i]&&pix[i]==='#000000'&&(!active[i-1]||!active[i+1]||!active[i-24]||!active[i+24]))
+   pix[i]=i%24<=8?'#e4e4e4':'#ffffff'
+ }
+ return {active,pix,held,spartan,floatingHead}
+}
+const spartanReds=['#c40000','#9f0000','#9b0f17']
+function spartanCrest(fill){
+ // Two center columns straddle x=0. Follow the crown from the brow
+ // (+z) to the back (-z), then drop behind the shell at the nape.
+ const [red,shadow,tail]=spartanReds
+ const profile=[38,39,39,39,39,39,39,38,38,37,35]
+ for(const [i,top] of profile.entries()){
+  const z=4-i,base=z>=-4?36:z===-5?31:30
+  for(let y=base;y<=top;y++){
+   const color=y<36?tail:y===36||i%2?shadow:red
+   for(const x of [-1,0])fill(5,x,y,z,z,color)
+  }
+ }
+}
+function equip(name,source,fill){
+ const block=(x,y,z,w,h,d,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)fill(4,x+i,y+j,z,z+d-1,c)}
+ const glove='#242536',leather='#74462d',gold='#efb44c',silver='#cfd9ee'
+ // Closed fist, thumb and fingers wrap around the item.
+ block(5,10,1,3,3,3,glove)
+ block(6,11,3,2,2,2,'#39394a')
+ if(name.startsWith('Potion')){
+  const liquid=source[21*24+20]
+  block(7,11,3,3,1,3,'#8aafc9')
+  block(6,12,2,5,3,5,liquid)
+  block(7,15,3,3,1,3,'#b3dfea')
+  block(8,16,4,1,2,1,'#daf5f6')
+  block(7,17,3,3,1,3,'#93bcd6')
+  block(8,18,4,1,1,1,'#cb8743')
+  block(7,13,7,1,2,1,'#eeffff')
+  block(9,12,7,1,1,1,tint(liquid,.68))
+  block(6,11,5,2,2,1,glove)
+ }else if(name==='Scythe'){
+  block(7,5,3,1,23,1,leather)
+  block(7,8,3,1,6,1,'#50312b')
+  block(7,26,3,2,2,1,gold)
+  for(let x=0;x<6;x++)block(9+x,25-Math.floor(x*x/7),3,1,x<4?3:2,1,x<3?'#959fb7':silver)
+  block(14,20,3,1,3,1,silver)
+ }else{
+  const blade=source[12*24+21]
+  block(7,8,3,1,7,1,leather)
+  block(7,8,3,1,1,1,gold)
+  block(5,14,3,6,1,2,gold)
+  block(7,14,5,2,1,1,blade)
+  for(let i=0;i<15;i++){
+   let x=7+Math.floor(i/5)
+   block(x,15+i,3,2,1,2,blade)
+   block(x,15+i,5,1,1,1,tint(blade,1.27))
+   block(x+1,15+i,5,1,1,1,tint(blade,.78))
+  }
+  block(10,30,3,1,2,2,blade)
+ }
+}
+
+// Reconstruct the cropped pixel jersey numerals as compact 3x5 glyphs.
+const jerseys={
+ 'BBall - Nique':['21','#bf0b1a','#f2c400'],'BBall - Legend':['33','#006813','#ffffff'],
+ 'BBall - King':['23','#760c02','#c0ac70'],'BBall - Doctor':['6','#022e9c','#ffffff'],
+ 'BBall - Mamba':['8','#491490','#ffffff'],
+ 'Football - Det':['20','#0f81d4','#ffffff'],'Football - Sweetness':['34','#012052','#ffffff'],
+ 'Football - Broadway J':['12','#007419','#ffffff'],'Football - Prime':['21','#970c00','#ffffff'],
+ 'Football - Ice Bowl':['15','#005114','#ffffff'],'Football - Cle':['32','#5d300a','#ffffff'],
+ 'Football - Johnny Football':['19','#00187b','#ffffff']
+};
+const numerals={0:['111','101','101','101','111'],1:['010','110','010','010','111'],2:['111','001','111','100','111'],3:['111','001','111','001','111'],4:['101','101','111','001','001'],5:['111','100','111','001','111'],6:['111','100','111','101','111'],7:['111','001','010','010','010'],8:['111','101','111','101','111'],9:['111','101','111','001','111']};
+const longHair={'Long Black':'#171616','Long Blonde':'#ffce00','Long Ginger':'#ff7c00','Long Pink':'#ff37ff','Dreads Long':'#171616'};
+function jerseyNumber(parts,fill,jersey,custom){
+ const [number,base,ink]=jersey,cloth=custom||base;
+ // Restore a continuous fabric panel. Both surfaces are embedded in the shirt.
+ for(let x=-4;x<4;x++)for(let y=11;y<=21;y++)fill(0,x,y,-3,3,y===11?tint(cloth,.78):cloth);
+ const width=number.length*4-1,start=-Math.floor(width/2);
+ for(let i=0;i<number.length;i++)for(let row=0;row<5;row++)for(let col=0;col<3;col++){
+  if(numerals[number[i]][row][col]!=='1')continue;
+  const x=start+i*4+col,y=20-row;
+  fill(0,x,y,3,3,ink);fill(0,-x-1,y,-3,-3,ink);
+ }
+}
+// Raised hood fabrics sampled from the original garment swatches.
+function hoodFabric(t,custom){
+ if(t['Shirt/Jacket']==='Hoodie')return custom||'#4b4646'
+ const name=t.Cloak
+ if(!name||name.startsWith('Hood Down'))return null
+ const special={'Chain Mail Hood':'#373b46','Executioner Hood':'#253b3b','Dark Enlightened':'#171d1f','Young Enlightened':'#1f2e1e','Enlightened Slate':'#23282a','Enlightened Master':'#283c2e','Sorceress Cloak Grey':'#3f1c27','Archer Cloak Grey':'#21212d','Olive Cloak':'#27251f'}
+ return custom||special[name]||({Grey:'#21212a',Blue:'#121831',Olive:'#14251b',Brown:'#211d17'})[name.match(/Grey|Blue|Olive|Brown/)?.[0]]||null
+}
+// Only the collar, lining and raised hood share the head mesh with the face.
+// Match garment swatches by trait so skin, hair, eyes and hats keep their colors.
+const collarSwatches={
+ 'Faux Fur':'a1712e 8f5e23 a5793f','Faux Shearling':'987953 695438 a3855f',
+ 'Faux Diplomat':'efaac6 ffc3e0','Burrr Scarf':'9b7d34 9e8039 b49957 a98e4f 850000',
+ 'Turtleneck White':'fff9e3 f4eed9','Turtleneck Black':'272727 2b2b2b 2f2f2f',
+ 'French Navy Sweater':'101b55 0d1645','Hef Robe':'2e2e2e','Work Jacket':'3d2400',
+ 'Cobra Top':'ecb100','Dojo Top':'850000','Scrubs':'a52c67','Dress Shirt Blue':'001119',
+ 'Spartan Armor':'b10000 c40000','Royal Red':'ff001d ff0000','Royal Purple':'e400ff c900ff',
+ Superhero:'ff001d ff0000',Blue:'001c87',Checkered:'3c022e',Purple:'400d51',
+ Varsity:'ffffff',BBall:'052680 640903 00410e 330d62 39106e bf0b1a',
+ Football:'ffffff d1d1d1 005114 00187b e8e8e8'
+}
+const hoodSwatches={
+ Grey:'21212a 1a1b21 15161b 16171d 21212d 1a1b24 1b1c22 1f1f26 18191e',
+ Blue:'121831 0f1327 0e0f20 11172c 0e1123',Olive:'14251b 0f1c14 0b110f 0c1410 27251f',
+ Brown:'211d17 191612 0e0d0b 12100d',
+ 'Young Enlightened':'0f170f 0c110c 172518 1f2e1e',
+ 'Dark Enlightened':'131617 111417 171d1f 151819 0d0e10 0e1011 111415 010204',
+ 'Enlightened Master':'16150d 10100a 232215 2c2a1b 283c2e',
+ 'Enlightened Slate':'101314 1c1f22 23282a 0c0d0f',
+ 'Executioner Hood':'141414 292929 212121 0f0f0f 253b3b',
+ 'Chain Mail Hood':'111417 21252e 2f323c 262832 13171b 2a2e38 292c37 161a1f 1f2229 161c22 171d23 30343f 313743 232932 292c35 15191e 323843 2d3039 303641 282e37 16191e 20232c 2c303d 373b46 343740 2c303b 363b47 323844 3a3f4c 050609 21272d 21252a 191c1f 0d0e11 1c2025 181b21'
+}
+function outfitDye(t,custom){
+ const shirt=t['Shirt/Jacket'],cloak=t.Cloak||''
+ const group=shirt?.match(/^(Varsity|BBall|Football) /)?.[1]||shirt
+ const collar=new Set([group,t.Tie,t.Cape,t['Vest/Armor']].flatMap(k=>collarSwatches[k]?.split(' ')||[]))
+ const hood=new Set((hoodSwatches[cloak.match(/Grey|Blue|Olive|Brown/)?.[0]||cloak]||'').split(' '))
+ if(shirt==='Hoodie')hood.add('4b4646')
+ if(cloak.startsWith('Wizard '))for(const c of ['554f3d','676049','575240','474233','827a5f'])hood.add(c)
+ const ninja={Midnight:['272727','2f2f2f'],Crimson:['960000','ae0000'],Snow:['cfcfcf','e8e8e8','ffffff']}[t['Ninja Outfit']]
+ const cache=new Map()
+ function tone(c){
+  if(!cache.has(c)){
+   // Preserve checks, seams and highlights using only the selected hue.
+   const n=parseInt(c.slice(1),16),luma=(n>>16)*.299+(n>>8&255)*.587+(n&255)*.114
+   let value=c==='#000000' ? .29 : .57+.43*luma/255
+   if(t.Tie&&['#3c022e','#001c87','#400d51'].includes(c))value=.33
+   if(t.Tie&&['#76004c','#002cd4','#6c0195'].includes(c))value=.56
+   cache.set(c,tint(custom,value))
+  }
+  return cache.get(c)
+ }
+ function upper(c,row,x){
+  const v=c.slice(1)
+  if(hood.has(v))return true
+  if(row>=15&&collar.has(v))return true
+  return ninja&&ninja.includes(v)&&(row>=8||!t['Hat/Helmet'])&&!(row===10&&x>=-3&&x<=3)
+ }
+ return {tone,upper}
+}
+const bodySkin={'Human Latte':'#c9a56d','Human Boba':'#e6b7b8','Human Pumpkin Spice':'#c48153','Human Mocha':'#8e6432','Human Coffee':'#75480f','Human Invisible':'#bcd2fc',Frog:'#008100',Bot:'#bbc4c6',Crocodile:'#69b847'}
+function build(t,source,custom,cap=false){
+ const parts=[0,11,11,20,20,25].map(y=>({y,cells:new Map()}))
+ let gear=false
+ function fill(part,x,y,back,front,c,side=c){
+  let cells=parts[part].cells
+  for(let z=back;z<=front;z++)cells.set((x+24)*4096+y*64+z+24,[x,y,z,z===front?c:side,gear])
+ }
+ const cl='Power/Strength' in t,ghost=t.Type==='Ghost',balloon=!cl&&t.Type==='Balloon',snowman=!cl&&t.Type==='Snowman',hair=!hoodFabric(t,custom)&&!cl&&!balloon&&longHair[t.Hair],jersey=!cl&&!balloon&&!snowman&&jerseys[t['Shirt/Jacket']],ink='#151620',shoe=cl||ghost?ink:'#f8f8ff',legs=cl||ghost?'#302e3c':'#375588'
+ const {active,pix,held,spartan,floatingHead}=surface(t,source)
+ if(floatingHead){
+  parts[5].floatingHead=true
+  for(let i=0;i<active.length;i++){
+   if(!active[i])continue
+   const x=i%24-12,y=41-Math.floor(i/24)
+   const inset=Math.max(0,Math.abs(x+.5)-2.5,y-34)
+   fill(5,x,y,-4+inset,4,pix[i],x<=-4?'#e4e4e4':'#ffffff')
+  }
+  return parts
+ }
+ const dye=custom&&outfitDye(t,custom)
+ const skinColors={'Human Latte':'#c9a56d','Human Boba':'#e6b7b8','Human Pumpkin Spice':'#c48153','Human Mocha':'#8e6432','Human Coffee':'#75480f','Human Invisible':'#bcd2fc'};
+ const skin=skinColors[t.Type]||at(-3,11)||'#ae7953';
+ function at(x,y){let i=y*24+x+12;return active[i]?pix[i]:null}
+ function fabric(x){
+  let c=at(x,23)||at(x,22)||at(x<0?-3:2,23)||ink
+  return custom||(jersey&&Math.abs(x+.5)<4?jersey[1]:c)
+ }
+ // The collar belongs to the head mesh, while the tail crosses the waist.
+ // Keep neckwear on the front surface regardless of its color or pattern.
+ const dress=t.Tie&&(custom||({'Dress Shirt White':'#ffffff','Dress Shirt Blue':'#73e7ff','Dress Shirt Pink':'#ffb1e7'})[t['Shirt/Jacket']]||at(-3,23)||ink)
+ const royal=t.Cape==='Royal Red'?['#ff001d','#d60008','#ab0000']:t.Cape==='Royal Purple'?['#e400ff','#c900ff','#750099']:null
+ const hood=hoodFabric(t,custom)
+ const crown=t['Hat/Helmet']==='Crown'
+ for(let i=0;i<576;i++){
+  if(!active[i])continue
+  const x=i%24-12,row=Math.floor(i/24),y=41-row,d=Math.abs(x+.5)
+  if((balloon||snowman)&&row>=17)continue
+  if(!cl&&!hair&&t['Facial Hair']&&row===16&&d>=3.5&&source[i]==='#000000')continue
+  // Shirt outlines one row above a Ghost's shoulders are not part of its head.
+  if(ghost && row===16 && source[i]==='#000000' && !active[i-24])continue
+  const head=row<17,arm=row>=19&&d>4,part=head?5:arm?(x<0?2:4):0
+  let c=pix[i],front=head?4:3,back=head?-4:-3,side=c
+  if(head){
+   if(ghost && (row===14||row===13&&d>=4) && c==='#000000') c=side=x<0?'#e4e4e4':'#ffffff'
+   if(c==='#000000'&&row>=9&&row<16&&d>=4&&!cl&&!ghost)side=at(x-Math.sign(x),row)||c
+   let edge=d>5||row<3
+   if(edge){back=-2;front=3}
+   if(d>7){back=-1;front=1}
+   if(row>=8&&row<=12&&d<4.5&&(t.Glasses||t.Eyewear))front=5
+   if(row>=12&&row<=16&&t['Facial Hair'])front=5
+   if(crown&&row<=7){back=-5;front=5;side=row<5?'#fff100':'#ffcd00'}
+   if(row<8&&t['Hat/Helmet']?.includes('Cap')){back=-5;front=5}
+   if(row>=9&&row<=14&&d<4&&at(-4,row))side=at(-4,row)
+   if(ghost&&row===14)side=c
+   // Facial hair belongs on the front, not on the nape.
+   if(!cl&&!hair&&t['Facial Hair']&&row>=12&&row<=16)side=skin;
+   if(hair&&row>=8&&row<=16&&d>=3.5){side=hair}
+   if(hair&&row>=8&&row<=16&&d<3.5)side=skin;
+  }else{
+   if(arm)back=-2
+   if(c==='#000000'&&d>3)side=at(x-Math.sign(x),row)||c
+   if(t.Chain&&/^#ff[cdfe]/.test(c))front++
+  }
+  // Lock portrait details to one front plane. Wrap fabric around the nape and shoulders.
+  if(hood){
+   if(head)front=4
+   if(head||!cl||row<19)side=hood
+  }
+  if(snowman&&!hood&&row>=8&&row<15&&d<4)side="#f5f7fb"
+  // Frog facial pixels belong only on the front. Leave caps and hoods intact.
+  if(t.Type==='Frog'&&!hood&&head&&row>=9&&row<=15&&d<=5)
+   side=row===15?'#006306':'#008100'
+  // Royal clasps are portrait artwork, independent of Chain metadata.
+  if(royal&&row>=19&&row<=21&&Math.abs(x)<=1)side=custom||at(-3,23)||royal[1]
+  if(dress&&(row===16||row>16&&d<3))side=dress
+  if(t.Smoke==="Cig"&&side==="#e91a29")side=at(x,12)||ink
+  if(!cl&&t.Smoke==='Cig'&&row===13&&x>=2&&x<=5){
+   // Restore the cheek behind the stem. Leave empty space beyond its edge.
+   if(x>=4&&!active[i+24]&&!active[i-24])continue
+   if(x===5&&!active[i+24])continue
+   c=side=hood||longHair[t.Hair]||at(Math.min(x,3),12)||at(2,14)||ink
+  }
+  // The original right edge borrows cheek pixels and a beard can change
+  // the depth. Keep both metal walls flush, with artwork on the front only.
+  if(spartan&&row>=6&&row<=15){
+   front=4
+   side='#fdc300'
+   if(d>=(row===6||row===15?3.5:4.5))c=side
+  }else if(dye){
+   if(!head){
+    const skin=c===bodySkin[t.Type]&&!t['Ninja Outfit']
+    const jewelry=(t.Chain||royal)&&d<4&&['#fff500','#ffda00','#f6da0c','#fce85f','#f9cf1d'].includes(c)
+    if(!skin&&!jewelry)c=dye.tone(c)
+    side=hood||dress||(skin||jewelry?custom:c)
+   }else if(dye.upper(c,row,x)){
+    c=dye.tone(c)
+    side=hood||dress||c
+   }else if(dye.upper(side,row,x))side=dye.tone(side)
+  }
+  fill(part,x,y,back,front,c,side)
+  if(hair&&head&&row>=8&&row<=16){
+   // Actual hair volume on right, left and back; face pixels remain unaltered.
+   const depth=back;
+   if(d>=3.5)fill(5,x,y,depth,front-1,hair);
+   if(d<=5.5)fill(5,x,y,depth-1,depth,hair);
+  }
+ }
+ if(hair){
+  for(let row=8;row<=16;row++){
+   const y=41-row;
+   for(const x of [-5,4])fill(5,x,y,-3,2,hair);
+  }
+ }
+ if(spartan)spartanCrest(fill)
+ // Cover the full rear hemisphere, including the forehead above the old row-8 hairline.
+ // Keep the portrait plane, accessory faces and any hat or hood intact.
+ const rearHair=!cl&&!hood&&!t['Hat/Helmet']&&longHair[t.Hair]
+ if(rearHair){
+  for(const cell of parts[5].cells.values()){
+   if(cell[2]<=0)cell[3]=rearHair
+  }
+ }
+ // Project the accessory artwork onto the front only. Backing color is
+ // also used on exposed side faces by the preview and mesh exporter.
+ const gaming=t.Headphones==='Gaming Headset',vr=/^VR (Red|Blue)$/.test(t.Glasses)
+ if(!cl&&(gaming||vr)){
+  const cells=parts[5].cells,fronts=new Map()
+  const base=hood||rearHair||(t.Hair?'#171616':t.Type==='Snowman'?'#f5f7fb':t.Type==='Bot'?'#bbc4c6':t.Type==='Frog'?'#008100':({'Human Latte':'#c9a56d','Human Boba':'#e6b7b8','Human Pumpkin Spice':'#c48153','Human Mocha':'#8e6432','Human Coffee':'#75480f','Human Invisible':'#bcd2fc'})[t.Type]||at(0,12)||'#c9a56d')
+  for(const v of cells.values()){
+   const key=v[0]*64+v[1]
+   fronts.set(key,Math.max(fronts.get(key)??-99,v[2]))
+  }
+  for(const v of cells.values()){
+   const [x,y,z,c]=v,row=41-y,d=Math.abs(x+.5),face=z===fronts.get(x*64+y)
+   const strap=vr&&(row===9||row===10)
+   const backing=strap?'#141417':base
+   if(strap||vr&&(row===8||row===11)&&d<=5||gaming&&row>=3&&row<=15){
+    if(face)v[5]=backing
+    else v[3]=backing
+   }
+  }
+ }
+ // Keep the face on the portrait plane, including when viewed under the chin.
+ // The head turns independently from the shirt, so seal both sides of that seam.
+ const locks=!cl&&longHair[t.Hair]
+ if(locks){
+  const coat=hood||locks,depth=new Map()
+  for(const [x,y,z] of parts[5].cells.values())depth.set(x*64+y,Math.max(depth.get(x*64+y)??-99,z))
+  for(const v of parts[5].cells.values()){
+   const [x,y,z]=v
+   if(t['Hat/Helmet']&&y>=33||vr&&(y===31||y===32))continue
+   if(z===depth.get(x*64+y))v[5]=coat
+   else v[3]=coat
+  }
+  for(const v of parts[0].cells.values()){
+   if(v[1]!==24||Math.abs(v[0])>2)continue
+   if(v[2]>=3)v[5]=coat
+   else if(v[2]>0)v[3]=coat
+  }
+ }
+ if(!cl&&t.Smoke==='Cig'){
+  // A short connected stem angled away from the lips, with a single ember.
+  for(let x=2;x<=4;x++)fill(5,x,28,x+3,Math.min(7,x+4),'#f9fafa')
+  fill(5,5,28,7,8,'#e91a29','#b62820')
+  parts[5].ember=[5.5,29,8.5]
+ }
+ if(balloon){
+  // Only the original balloon and its one-voxel-thick trailing string.
+  let previousX=0;
+  for(let row=17;row<24;row++){
+   const coords=[];for(let x=-8;x<=7;x++)if(active[row*24+x+12])coords.push(x);
+   const x=coords.length?coords[Math.floor(coords.length/2)]:previousX;
+   const top=24-(row-17)*2;
+   for(let y=top;y>=top-1;y--)fill(5,x,y,0,0,'#f5f5f5');
+   for(let q=Math.min(x,previousX);q<=Math.max(x,previousX);q++)fill(5,q,top,0,0,'#f5f5f5');
+   previousX=x;
+  }
+  return parts;
+ }
+ if(snowman){snowBody(t,at,fill,custom);finishBack();return parts}
+ if(ghost&&cap){
+  for(let y=34;y<=39;y++)for(let x=-6;x<6;x++){
+   if(y>=38&&Math.abs(x+.5)>4)continue
+   fill(5,x,y,y===34?-10:-5,5,y===34&&Math.abs(x+.5)<3?'#454754':'#21212a')
+  }
+ }
+ for(let x=-4;x<4;x++){
+  const c=hood&&!cl?hood:fabric(x)
+  for(let y=11;y<18;y++){
+   let front=y===11?tint(c,.62):c
+   // Continue the dyed tie below the cropped portrait, on the front only.
+   if(dye&&dress&&(x===0||x===1)){
+    const row=t.Tie==='Checkered'&&y%2?22:23
+    front=dye.tone(at(x,row)||c)
+   }
+   fill(0,x,y,-3,3,front,dress||undefined)
+  }
+  const leg=x<0?1:3
+  for(let y=0;y<11;y++)fill(leg,x,y,-2,y<3?4:2,y===0?(ghost?fabric(-3):'#999ba6'):y<3?shoe:y===3||x===0?tint(legs,.72):legs)
+ }
+ for(let s of [-1,1])for(let k=0;k<3;k++){
+  const x=s<0?-5-k:4+k,arm=s<0?2:4,c=fabric(x)==="#000000"?fabric(x-s):fabric(x)
+  const hand=ghost||cl?ink:spartan?bodySkin[t.Type]:at(-3,12)||'#ae7953'
+  for(let y=10;y<18;y++)fill(arm,x,y,-2,2,y<13?hand:y===13?tint(c,.7):c)
+ }
+ if(jersey)jerseyNumber(parts,fill,jersey,custom);
+ finishBack()
+ function finishBack(){
+  if(cl)return
+  const shirt=t['Shirt/Jacket'],pendant=t.Chain==='Medallion',frog=t.Type==='Frog'
+  if(!royal&&!pendant&&(!shirt||snowman||(!frog&&/^(Football|BBall)/.test(shirt))))return
+  // Estimate the fabric from the lower outer panels, excluding center plackets and jewelry.
+  const votes=new Map()
+  for(let row of [23,22,21])for(let x of [-3,2,-4,3,-2,1]){
+   const c=at(x,row)
+   if(!c||['#000000','#fff500','#ffda00'].includes(c))continue
+   votes.set(c,(votes.get(c)||0)+1)
+  }
+  const panel=dress||custom||hood||[...votes].sort((a,b)=>b[1]-a[1])[0]?.[0]||ink
+  if(/Flannel$/i.test(shirt||'')&&!t.Tie&&!t.Cape){
+   // Use four alternating plaid swatches from the original garment's outer
+   // columns. The center placket, skin, and the legacy black arm seam are
+   // front artwork, not fabric colors. Preserve the check under custom dyes.
+   const swatch=(u,y)=>{
+    const row=20+((23-y)%4+4)%4, x=-4+((u%4)+4)%4;
+    const c=at(x,row),fallback=at(-2,row)||at(2,row);
+    const base=c&&c!=='#000000'&&c!==skin?c:fallback&&fallback!=='#000000'&&fallback!==skin?fallback:panel;
+    return dye?dye.tone(base):base;
+   };
+   for(const part of [0,2,4])for(const cell of parts[part].cells.values()){
+    const [x,y,z,c,held]=cell;
+    if(held||y>(part===0?24:22)||y<(part===0?11:13))continue;
+    // Wrap rear and side faces, and continue the cropped front below row 23.
+    // Keep the face, original collar, decorative placket, and hands intact.
+    const front=z===(part===0?3:y<18?2:3);
+    if(front&&y>=18)continue;
+    if(front&&part===0&&x===0){cell[3]=dye?dye.tone('#000000'):'#252220';continue}
+    const u=z<=0?x:z+x;
+    cell[3]=swatch(u,y);
+    if(cell.length>5)cell[5]=cell[3];
+   }
+   return
+  }
+  for(const cell of parts[0].cells.values()){
+   const [x,y,z]=cell
+   if(y<11||y>24||z>0)continue
+   if(snowman&&(!shirt||y>=24))continue
+   cell[3]=panel
+  }
+ }
+ // Anchor the mantle to the torso, with a stepped hem and two raised folds.
+ if(royal){
+  for(let y=10;y<=24;y++)for(let x=-4;x<4;x++){
+   const d=Math.floor(Math.abs(x+.5))
+   if(y===10&&d===3)continue
+   const fold=d===1&&y<22
+   const back=-4-(y<18?1:0)-(fold?1:0)
+   const c=royal[y===24||fold?0:d===3||y===10||d===0&&y<21?2:1]
+   const shade=c===royal[0]?1:(c===royal[1] ? .84 : .65)
+   fill(0,x,y,back,-4,custom?tint(custom,shade):c)
+  }
+ }
+ gear=true; if(held)equip(held,source,fill)
+ return parts
+}
+// Keep the portrait head. Wrap the cropped garment around two snowballs.
+function snowBody(t,at,fill,custom){
+ const shirt=t['Shirt/Jacket'],vest=t['Vest/Armor'],dressed=!!(shirt||vest),cool=shirt==='Cool G Sweater'
+ const clean=c=>c&&c!=='#000000'&&c!=='#79a4f9'?c:null
+ const sample=(x,row)=>clean(at(x,row))||clean(at(x<0?-3:3,row))||clean(at(2,22))||'#eeeeee'
+ const stripe=Array.from({length:8},(_,i)=>sample(i-4,23))
+ const yarn=(c)=>custom?tint(custom,.65+parseInt(c.slice(1,3),16)/650):c
+ const wood='#784529',snow='#f5f7fb',short=/^Football/.test(shirt)
+ function cloth(x,y,z){
+  const row=y>=18?41-y:21+(18-y)%3
+  if(cool)return yarn(stripe[((Math.abs(x+.5)>Math.abs(z)&&Math.abs(x+.5)>4?z:x)+12)%8])
+  if(z>1&&x>=-4&&x<=3&&y>=18)return yarn(sample(x,row))
+  if(/Sweater|Fur|Shearling|Robe/.test(shirt)&&z>0&&y<18)return yarn(sample(x<0?-3:3,22))
+  return yarn(sample(x<0?-4:3,row))
+ }
+ for(let y=0;y<=24;y++){
+  const base=9*Math.sqrt(Math.max(0,1-((y-6)/7.4)**2))
+  const chest=7.6*Math.sqrt(Math.max(0,1-((y-17)/8.4)**2))
+  const covered=dressed&&y>=11&&y<=23
+  const r=Math.max(base,chest,covered&&y<=13?6.6:0)+(covered?.45:0)
+  for(let x=-10;x<10;x++)for(let z=-10;z<=10;z++){
+   const d=Math.hypot(x+.5,z)
+   if(d>r)continue
+   let c=covered?cloth(x,y,z):snow
+   if(covered&&y===11)c=tint(c,.72)
+   if(y===24||(!dressed&&y===23))c=at(0,15)||'#960000'
+   if(!dressed&&y>=12&&y<=22&&z>0&&x>=-4&&x<=3)c=sample(x,Math.min(23,41-y))
+   if(!dressed&&z>0&&x>=-1&&x<=0&&[13,14,18,19].includes(y)&&!t.Chain)c='#262633'
+   fill(0,x,y,z,z,c)
+  }
+ }
+ // Thin snowman arms fork beyond the cuffs. Each arm rotates as one piece.
+ for(const s of [-1,1]){
+  const arm=s<0?2:4
+  function put(k,y,z,c){fill(arm,s<0?-k-1:k,y,z,z,c)}
+  for(let k=5;k<=14;k++){
+   let y=20-Math.floor((k-5)/2)
+   const end=short?8:11
+   if(shirt&&k<=end){
+    const c=yarn(sample(s<0?-6:6,Math.min(23,k+13)))
+    for(let dy=-1;dy<=1;dy++)for(let z=-1;z<=1;z++)put(k,y+dy,z,k===end?tint(c,.7):c)
+   }else{
+    put(k,y,0,wood)
+    if(k%2===1)put(k,y+1,0,wood)
+   }
+  }
+  put(13,17,0,wood);put(13,18,0,'#99613c');put(14,15,0,wood);put(15,15,0,'#99613c')
+ }
+}
+if (typeof module !== 'undefined') module.exports = {build};
+else globalThis.VoxelEngine = {build};
+
+;
+// All poses are angles in radians. Joint transforms inherit their parent's pivot.
+const dances=['Disco Fever','Robot','Side Shuffle','Jump Around','The Twist','Running Man']
+const {sin,cos,PI}=Math
+function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function pose(t,m,d,held){
+ const a={x:0,y:0,roll:0,twist:0,nod:0,tilt:0,lean:0}
+ const beat=PI*2*t,p=sin(beat),q=cos(beat),pulse=p*p
+ const ph=t%1.75,prep=ease(ph/.25)-ease((ph-.25)/.16),land=ease((ph-1.03)/.17)-ease((ph-1.2)/.36)
+ const u=Math.max(0,Math.min(1,(ph-.41)/.68)),air=4*u*(1-u),crouch=prep+.84*land
+ const lift=ease((ph-.25)/.33)-ease((ph-.97)/.33)
+ if(m===3){a.y=6.3*air;a.lean=.31*crouch-.06*air;a.nod=.12*crouch-.1*lift}
+ if(m===4){a.tilt=(held?1:-1)*.085;a.roll=a.tilt*.55}
+ if(m===5){
+  a.nod=.12*sin(2*beat);a.x=1.45*p;a.roll=.09*p;a.twist=.19*q
+  if(d===1){a.twist=.34*Math.tanh(p*5);a.nod=.12*Math.tanh(q*6);a.roll=0;a.x=p*.7}
+  if(d===2){a.x=2.5*p;a.tilt=-.19*p;a.roll=-.11*p}
+  if(d===3){a.x=0;a.roll=.06*q;a.twist=0;a.y=3.4*Math.max(0,1-Math.pow((t%.5-.22)/.19,2))}
+  if(d===4){a.x=.8*q;a.twist=.54*p;a.roll=-.12*q;a.tilt=.12*q}
+  if(d===5){a.x=0;a.twist=-.22*p;a.lean=.2;a.y=.8*pulse}
+ }
+ for(let s of [-1,1]){
+  let arm=0,out=0,bend=0,elbow=0,hip=0,knee=0,spread=0
+  const occupied=held&&s===1,free=held?-1:1
+  const v=p*s,w=q*s
+  if(m===1||m===2){
+   const run=m===2,k=s*sin(t*(run?10:6)),back=s*cos(t*(run?10:6))
+   hip=(run?.85:.48)*k-.13;knee=.22+Math.max(0,back)*(run?1.05:.52)
+   arm=-(run?.74:.45)*k+.13;bend=run?-.88:-.28
+   a.lean=run?.13:.035
+  }
+  if(m===3){
+   hip=-.91*crouch-air*(s===1?.9:.38);knee=1.76*crouch+air*(s===1?1.24:1.02)
+   spread=.16*air;arm=.64*prep-.28*lift+.21*land
+   out=.16*crouch+lift*(s===free?1.92:.92);elbow=(s===free?.38:.64)*lift;bend=-.36*crouch-.24*lift
+  }
+  if(m===4){
+   const wave=ease(t/.4)*(1-ease((t%3.3-2.55)/.48))*ease(t%3.3/.4)
+   if(s===free){out=wave*1.77;elbow=wave*(1.2+.46*sin(t*10));arm=-.12*wave;bend=-.12*wave}
+   else out=.075
+  }
+  if(m===5){
+   knee=.28+.52*pulse;hip=-knee/2;spread=.11
+   if(d===0){let reach=.5+.5*v;out=.38+1.55*reach;elbow=.32*reach;arm=-.27;bend=-.58*(1-reach)}
+   if(d===1){out=.48;arm=.75*Math.tanh(w*6);bend=-1.48;elbow=.25;knee=.42+.33*Math.tanh(sin(2*beat)*4);hip=-knee/2}
+   if(d===2){spread=.08+.48*Math.max(0,w);out=.45+.41*v;elbow=.2;bend=-.86;arm=.56*w;knee+=.66*Math.max(0,-w)}
+   if(d===3){out=.32+1.58*a.y/3.4;elbow=.65;spread=.42*a.y/3.4;knee=.84-.66*a.y/3.4;hip=-knee/2}
+   if(d===4){arm=.64*v;out=.29+.16*w;bend=-1.14;hip+=.32*v;knee+=.3*Math.max(0,-v)}
+   if(d===5){hip=-.82*v-.34;knee=.53+.97*Math.max(0,v);arm=.72*v+.18;bend=-1.07;out=.17}
+  }
+  if(occupied){out=.035+out*.06;arm=arm*.22;elbow=0;bend=-.08}
+  Object.assign(a,{['arm'+s]:arm,['out'+s]:out*s,['bend'+s]:bend,['elbow'+s]:elbow*s,['hip'+s]:hip,['knee'+s]:knee,['spread'+s]:spread*s})
+ }
+ return a
+}
+function joint(parent,x,y,z,rx=0,ry=0,rz=0){
+ const a=cos(rx),b=sin(rx),c=cos(ry),d=sin(ry),e=cos(rz),f=sin(rz)
+ return (X,Y,Z)=>{
+  X-=x;Y-=y;Z-=z
+  const v=Y*a-Z*b,w=Y*b+Z*a,u=X*e-v*f
+  return parent(x+c*u+d*w,y+X*f+v*e,z+c*w-d*u)
+ }
+}
+function rig(a,hover){
+ let root=(x,y,z)=>[x,y,z],waist=joint(root,0,11,0,a.lean,a.twist,a.roll)
+ let bones=[waist,null,null,null,null,joint(waist,0,25,0,a.nod,-a.twist*.33,a.tilt)]
+ let floor=100
+ for(const s of [-1,1]){
+  const leg=s<0?1:3,arm=leg+1
+  bones[arm]=joint(waist,s*5.5,20,.5,a['arm'+s],0,a['out'+s])
+  bones[arm+5]=joint(bones[arm],s*5.5,15,.5,a['bend'+s],0,a['elbow'+s])
+  bones[leg]=joint(root,s*2,11,0,a['hip'+s],0,a['spread'+s])
+  bones[leg+5]=joint(bones[leg],s*2,6,0,a['knee'+s])
+  for(let x of [0,s*4])for(let z of [-2,5])floor=Math.min(floor,bones[leg+5](x,0,z)[1])
+ }
+ return bones.map((fn,i)=>{
+  const o=fn(0,0,0),vectors=[[1,0,0],[0,1,0],[0,0,1]].map(v=>fn(...v).map((n,j)=>n-o[j]))
+  o[0]+=a.x;o[1]+=a.y-floor+(i===5?hover:0)
+  return [o,...vectors]
+ })
+}
+
+// Non-humanoid silhouettes stay intact in every animation.
+function specialRig(type,t,m,d){
+ const balloon=type==='Balloon',speed=m===2?9:m===1?5:3,pulse=Math.sin(t*speed),active=m!==0;
+ const roll=balloon?.08*pulse:(active?.09*pulse:0);
+ const rise=balloon?1.1+Math.sin(t*2.7)*.8+(m===3?Math.max(0,Math.sin(t*3))*4:0):(m===3?Math.max(0,Math.sin(t*3))*4:active?.16*Math.abs(pulse):0);
+ const fn=joint((x,y,z)=>[x,y,z],0,balloon?29:4,0,0,m===5?.16*pulse:0,roll);
+ const o=fn(0,0,0),vectors=[[1,0,0],[0,1,0],[0,0,1]].map(v=>fn(...v).map((n,j)=>n-o[j]));
+ o[0]+=balloon?.65*pulse:active?.65*pulse:0;o[1]+=rise;
+ return Array.from({length:10},()=>[o,...vectors]);
+}
+
+// A single floating head has no hips, foot contacts or arm pivots.
+// Blend these channels just like the normal poses when the action changes.
+function ghostPose(t,m,d){
+ const beat=2*PI*t,p=sin(beat),q=cos(beat),pulse=sin(2*beat)
+ const a={x:.48*sin(t*1.65),y:1.05*sin(t*2.45),z:0,
+  roll:.075*sin(t*2),nod:.045*cos(t*2.45),turn:.09*sin(t*1.65)}
+ if(m===1||m===2){
+  const run=m===2,stride=t*(run?10.6:5.6),step=sin(stride)
+  a.x=(run?1.65:1.25)*step
+  a.y=(run?1.7:1.12)*sin(2*stride-.75)
+  a.z=(run?1:.5)*cos(stride)
+  a.roll=-(run?.21:.14)*step
+  a.turn=(run?.21:.13)*cos(stride)
+  a.nod=(run?.22:.06)+.07*cos(2*stride)
+ }else if(m===3){
+  const ph=t%1.75,u=Math.max(0,Math.min(1,(ph-.32)/.86)),air=4*u*(1-u)
+  const dip=ease(ph/.23)-ease((ph-.23)/.09)
+  const settle=ease((ph-1.18)/.13)-ease((ph-1.31)/.44)
+  a.x=1.1*sin(2*PI*u);a.y=10.6*air-2*dip-1.45*settle
+  a.nod=.22*(dip+settle)-.18*sin(2*PI*u)
+  a.roll=.28*sin(2*PI*u);a.turn=.24*air
+ }else if(m===4){
+  // Wave with two quick tilts and a nod.
+  const ph=t%2.5,w=ease(ph/.32)*(1-ease((ph-1.6)/.58))
+  a.x=1.7*w;a.y=.75*sin(ph*PI*.8)+w
+  a.roll=w*(.19+.28*sin(ph*7.6));a.turn=.26*w;a.nod=.14*w*sin(ph*7.6-.5)
+ }else if(m===5){
+  switch(d){
+   case 0: Object.assign(a,{x:2.5*p,y:1.7*pulse,roll:.3*p,nod:-.18*pulse,turn:.32*q});break
+   case 1: Object.assign(a,{x:1.9*Math.tanh(5*p),y:1.2*Math.tanh(5*pulse),roll:0,nod:.14*Math.tanh(5*q),turn:.44*Math.tanh(5*p)});break
+   case 2: Object.assign(a,{x:4.3*p,y:-1.6*cos(2*beat),roll:-.36*p,turn:.24*q});break
+   case 3: {
+    const u=(t%.56)/.56
+    Object.assign(a,{x:1.2*sin(PI*t/.56),y:7*4*u*(1-u)-1,roll:.32*sin(PI*t/.56),nod:.22*cos(2*PI*u)})
+    break
+   }
+   case 4: Object.assign(a,{x:1.1*q,y:1.2*pulse,turn:.92*p,roll:.19*q,nod:.12*pulse});break
+   case 5: Object.assign(a,{x:1.85*p,y:1.7*cos(2*beat),z:2.3*q,turn:-.36*p,roll:.25*pulse,nod:.2+.1*q});break
+  }
+ }
+ return a
+}
+function ghostRig(a){
+ // The portrait spans y=27..37. Rotate about its center, then frame the
+ // head independently of full-body characters. Export coordinates stay intact.
+ const rotate=joint((x,y,z)=>[x,y,z],0,0,0,a.nod,a.turn,a.roll)
+ const size=1.88,X=rotate(size,0,0),Y=rotate(0,size,0),Z=rotate(0,0,size)
+ const o=[a.x,20.5+a.y,a.z].map((n,i)=>n-32*Y[i]-.5*Z[i])
+ return Array(10).fill([o,X,Y,Z])
+}
+
+function snowRig(a){
+ const body=joint((x,y,z)=>[x,y,z],0,5,0,a.lean*.35,a.twist,a.roll*.6)
+ const bones=Array(10).fill(body)
+ bones[5]=joint(body,0,25,0,a.nod,0,a.tilt*.6)
+ for(const s of [-1,1]){
+  const i=s<0?2:4
+  bones[i]=bones[i+5]=joint(body,s*5.5,20,0,a['arm'+s]*.65,0,a['out'+s]*.62)
+ }
+ return bones.map(fn=>{
+  const o=fn(0,0,0),v=[[1,0,0],[0,1,0],[0,0,1]].map(p=>fn(...p).map((x,i)=>x-o[i]))
+  o[0]+=a.x;o[1]+=a.y
+  return [o,...v]
+ })
+}
+const VoxelMotion = {dances, pose, rig, specialRig, snowRig, ghostPose, ghostRig, ease};
+if (typeof module !== 'undefined') module.exports = VoxelMotion;
+else globalThis.VoxelMotion = VoxelMotion;
+
+;
+// SPDX-License-Identifier: MIT
+// Voxel Lab • A rigid glTF node per moving part. All input poses are world-space.
+(function () {
+  'use strict';
+
+  const names = [
+    'Torso', 'UpperLeg.R', 'UpperArm.R', 'UpperLeg.L', 'UpperArm.L',
+    'Head', 'LowerLeg.R', 'Forearm.R', 'LowerLeg.L', 'Forearm.L'
+  ];
+  const metres = 0.045;
+  const linear = Array.from({ length: 256 }, (_, n) => {
+    const s = n / 255;
+    return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+  });
+
+  function point(p) {
+    return p?.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+  }
+
+  function quaternion([x, y, z], previous) {
+    // Columns of the rotation matrix. Use the largest diagonal near half turns.
+    const trace = x[0] + y[1] + z[2];
+    let q;
+    if (trace > 0) {
+      q = [y[2] - z[1], z[0] - x[2], x[1] - y[0], 1 + trace];
+    } else if (x[0] >= y[1] && x[0] >= z[2]) {
+      q = [1 + x[0] - y[1] - z[2], x[1] + y[0], x[2] + z[0], y[2] - z[1]];
+    } else if (y[1] >= z[2]) {
+      q = [x[1] + y[0], 1 + y[1] - x[0] - z[2], y[2] + z[1], z[0] - x[2]];
+    } else {
+      q = [x[2] + z[0], y[2] + z[1], 1 + z[2] - x[0] - y[1], x[1] - y[0]];
+    }
+    // q and -q describe the same pose. Keep a continuous track for interpolation.
+    const flip = previous && q.reduce((sum, v, i) => sum + v * previous[i], 0) < 0;
+    const scale = (flip ? -1 : 1) / Math.hypot(...q);
+    return q.map(v => v * scale);
+  }
+
+  function encode({ faces, frames, fps, name = 'Voxel Lab' }) {
+    if (!Array.isArray(faces) || !faces.length) throw new Error('Missing voxel faces');
+    if (!Array.isArray(frames) || !frames.length) throw new Error('Missing animation frames');
+    if (!Number.isFinite(fps) || fps <= 0) throw new Error('Invalid fps');
+    if (typeof name !== 'string' || !name.trim()) throw new Error('Missing clip name');
+
+    const groups = names.map(() => []);
+    for (const face of faces) {
+      const { part, axis, side, vertices, c } = face;
+      if (!Number.isInteger(part) || !groups[part] || ![0, 1, 2].includes(axis) ||
+          ![-1, 1].includes(side) || vertices?.length !== 4 || !vertices.every(point) ||
+          !/^#[0-9a-f]{6}$/i.test(c)) throw new Error('Invalid voxel face');
+      groups[part].push(face);
+    }
+
+    const doc = {
+      asset: { version: '2.0', generator: 'VZero Arcade Voxel Lab' },
+      scene: 0, scenes: [{ name, nodes: [] }], nodes: [], meshes: [],
+      materials: [{ name: 'Voxel', pbrMetallicRoughness: { metallicFactor: 0, roughnessFactor: .86 } }],
+      buffers: [{ byteLength: 0 }], bufferViews: [], accessors: []
+    };
+    const chunks = [];
+    let offset = 0;
+    function store(data, width, target, bounds) {
+      const type = width === 1 ? 'SCALAR' : 'VEC' + width;
+      const componentType = data instanceof Float32Array ? 5126 : data instanceof Uint16Array ? 5123 : 5125;
+      const view = { buffer: 0, byteOffset: offset, byteLength: data.byteLength };
+      if (target) view.target = target;
+      const bufferView = doc.bufferViews.push(view) - 1;
+      const bytes = new Uint8Array(data.byteLength);
+      const binary = new DataView(bytes.buffer);
+      const put = { 5123: 'setUint16', 5125: 'setUint32', 5126: 'setFloat32' }[componentType];
+      for (let i = 0; i < data.length; i++) {
+        if (!Number.isFinite(data[i])) throw new Error('Value outside glTF range');
+        binary[put](i * data.BYTES_PER_ELEMENT, data[i], true);
+      }
+      chunks.push(bytes);
+      offset += bytes.length; // Indices are in groups of six. Every view is 4-byte aligned.
+      return doc.accessors.push({ bufferView, type, componentType, count: data.length / width, ...bounds }) - 1;
+    }
+    const anim = { name, samplers: [], channels: [] };
+    let input;
+    if (frames.length > 1) {
+      doc.animations = [anim];
+      const times = Float32Array.from({ length: frames.length }, (_, i) => i / fps);
+      if (times[1] <= 0) throw new Error('Invalid animation times');
+      input = store(times, 1, null, { min: [0], max: [times[times.length - 1]] });
+    }
+
+    groups.forEach((quads, part) => {
+      if (!quads.length) return;
+      const count = 4 * quads.length;
+      const positions = new Float32Array(3 * count);
+      const normals = new Float32Array(3 * count);
+      const colors = new Float32Array(3 * count);
+      const Indices = count < 65536 ? Uint16Array : Uint32Array;
+      const indices = new Indices(6 * quads.length);
+      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      quads.forEach(({ axis, side, vertices, c }, i) => {
+        const rgb = parseInt(c.slice(1), 16);
+        const color = [linear[rgb >> 16], linear[(rgb >> 8) & 255], linear[rgb & 255]];
+        const start = 4 * i;
+        vertices.forEach((v, j) => {
+          const at = 3 * (start + j);
+          normals[at + axis] = side;
+          colors.set(color, at);
+          for (let k = 0; k < 3; k++) {
+            positions[at + k] = v[k] * metres;
+            min[k] = Math.min(min[k], positions[at + k]);
+            max[k] = Math.max(max[k], positions[at + k]);
+          }
+        });
+        const order = side > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
+        for (let j = 0; j < 6; j++) indices[i * 6 + j] = start + order[j];
+      });
+
+      const attributes = {
+        POSITION: store(positions, 3, 34962, { min, max }),
+        NORMAL: store(normals, 3, 34962),
+        COLOR_0: store(colors, 3, 34962)
+      };
+      const primitive = { attributes, indices: store(indices, 1, 34963), material: 0 };
+      const mesh = doc.meshes.push({ name: names[part], primitives: [primitive] }) - 1;
+
+      const shifts = new Float32Array(3 * frames.length);
+      const scales = new Float32Array(3 * frames.length);
+      const turns = new Float32Array(4 * frames.length);
+      let last;
+      frames.forEach((frame, i) => {
+        const pose = frame?.[part];
+        if (pose?.length !== 4 || !pose.every(point)) {
+          throw new Error('Missing or invalid ' + names[part] + ' pose at frame ' + i);
+        }
+        shifts.set(pose[0].map(v => v * metres), i * 3);
+        // A floating head, for example, has enlarged basis vectors. Separate
+        // their lengths from the rotation to retain both size and orientation.
+        const axes = pose.slice(1).map((axis, j) => {
+          const length = Math.hypot(...axis);
+          if (length < 1e-8 || !Number.isFinite(length)) throw new Error('Invalid pose scale');
+          scales[3*i+j] = length;
+          return axis.map(v => v / length);
+        });
+        last = quaternion(axes, last);
+        turns.set(last, i * 4);
+      });
+      // Static viewers start on the first actual frame.
+      const node = doc.nodes.push({
+        name: names[part], mesh,
+        translation: Array.from(shifts.slice(0, 3)),
+        rotation: Array.from(turns.slice(0, 4)),
+        scale: Array.from(scales.slice(0, 3))
+      }) - 1;
+      doc.scenes[0].nodes.push(node);
+      if (frames.length > 1) {
+        const tracks = [['translation', store(shifts, 3)], ['rotation', store(turns, 4)]];
+        if (scales.some((value, i) => value !== scales[i % 3])) tracks.push(['scale', store(scales, 3)]);
+        for (const [path, output] of tracks) {
+          const sampler = anim.samplers.push({ input, output, interpolation: 'LINEAR' }) - 1;
+          anim.channels.push({ sampler, target: { node, path } });
+        }
+      }
+    });
+
+    doc.buffers[0].byteLength = offset;
+    const json = new TextEncoder().encode(JSON.stringify(doc));
+    const size = Math.ceil(json.length / 4) * 4;
+    const result = new Uint8Array(28 + size + offset);
+    const header = new DataView(result.buffer);
+    function word(at, n) { header.setUint32(at, n, true); }
+    word(0, 0x46546c67); word(4, 2); word(8, result.length);
+    word(12, size); word(16, 0x4e4f534a);
+    result.set(json, 20);
+    result.fill(32, 20 + json.length, 20 + size);
+    word(20 + size, offset); word(24 + size, 0x004e4942);
+    let pos = 28 + size;
+    for (const bytes of chunks) { result.set(bytes, pos); pos += bytes.length; }
+    return result;
+  }
+
+  globalThis.VoxelGLB = { encode };
+  if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.VoxelGLB;
+})();
+
+;
+// SPDX-License-Identifier: MIT
+// One scene representation for the local browser, CLI and animated GLB.
+(function () {
+  'use strict';
+  const node = typeof module !== 'undefined' && module.exports;
+  const engine = node ? require('./engine.js') : globalThis.VoxelEngine;
+  const M = node ? require('./motion.js') : globalThis.VoxelMotion;
+  const glb = node ? require('./glb.js') : globalThis.VoxelGLB;
+  const motions = ['idle','walk','run','jump','wave','disco','robot','shuffle','bounce','twist','running-man'];
+  const key = (x,y,z) => (x+24)*4096+y*64+z+24;
+
+  // A VZero workshop robot built from boxes. This demo needs no collection files.
+  function robot(color) {
+    const parts = Array.from({length:6},()=>({cells:new Map()}));
+    function box(part,x,y,z,w,h,d,c) {
+      for(let i=x;i<x+w;i++) for(let j=y;j<y+h;j++) for(let k=z;k<z+d;k++)
+        parts[part].cells.set(key(i,j,k),[i,j,k,c]);
+    }
+    const gold=color||'#ffcb19', ink='#171b25', slate='#384057', frost='#f2f1e8', light='#a5edff';
+    box(0,-4,11,-3,8,12,7,ink);
+    box(0,-4,13,-3,8,9,7,gold);
+    box(0,-3,16,4,6,5,1,ink);
+    for(let x=-2;x<2;x++) box(0,x,17+Math.floor(Math.abs(x+.5)),5,1,2,1,frost);
+    box(0,-2,22,-2,4,3,5,slate);
+    box(0,-1,11,4,2,2,1,frost);
+    box(0,-3,14,-5,6,7,2,slate);
+    for(let y=15;y<=19;y+=2) box(0,-2,y,-6,4,1,1,ink);
+    for(let s of [-1,1]) {
+      const a=s===-1?2:4, x=s===-1?-8:4, l=s===-1?-4:0;
+      box(a,x,10,-2,4,12,5,ink);
+      box(a,x,17,-2,4,5,5,gold);
+      box(a,x,19,3,4,1,1,frost);
+      box(a,x,13,-2,4,2,5,slate);
+      box(a,x+1,10,3,2,2,1,slate);
+      box(a-1,l,0,-2,4,11,5,slate);
+      box(a-1,l,5,3,4,2,1,ink);
+      box(a-1,l,1,-2,4,3,7,ink);
+      box(a-1,l,2,5,4,1,1,gold);
+      box(a-1,l,0,-2,4,1,8,frost);
+    }
+    box(5,-6,25,-5,12,12,11,gold);
+    box(5,-7,26,-4,14,10,9,gold);
+    box(5,-5,37,-4,10,1,9,gold);
+    box(5,-6,27,5,12,8,2,ink);
+    box(5,-5,28,7,10,6,1,'#0d1624');
+    box(5,-4,31,8,2,2,1,light); box(5,2,31,8,2,2,1,light);
+    box(5,-2,29,8,4,1,1,light);
+    for(let x of [-8,6]){
+      box(5,x,28,-2,2,6,5,slate);
+      box(5,x===6?8:-9,29,-1,1,4,3,frost);
+    }
+    box(5,3,38,0,1,3,1,ink); box(5,3,41,0,2,2,2,'#ff594c');
+    return parts;
+  }
+
+  function surfaces(model, type) {
+    // Split at the joint while retaining the occupied forearm's entire prop.
+    const chain=Array.from({length:10},()=>new Map());
+    model.forEach(({cells},i)=>{
+      for(const [k,v] of cells) {
+        const lower=v[4]||((i===2||i===4)&&v[1]<15)||((i===1||i===3)&&v[1]<6);
+        chain[lower?i+5:i].set(k,v);
+      }
+    });
+    if(type!=='Snowman'&&!model[5].floatingHead) for(const s of [-1,1]) {
+      const arm=chain[s<0?2:4], mid=s<0?-6:5, c=arm.get(key(mid,16,0))?.[3];
+      if(!c) continue;
+      for(let y of [15,19,20]) for(let x=mid-1;x<=mid+1;x++) for(let z=-1;z<=1;z++) {
+        const k=key(x,y,z);
+        if(!arm.has(k))arm.set(k,[x,y,z,c]);
+      }
+    }
+    const out=[];
+    chain.forEach((cells,part)=>{
+      for(const [k,[x,y,z,c,,back]] of cells) for(let axis=0;axis<3;axis++) for(let side of [-1,1]){
+        if(cells.has(k+side*[4096,64,1][axis]))continue;
+        const vertices=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>{
+          const p=[x,y,z];p[axis]+=side>0?1:0;p[(axis+1)%3]+=u;p[(axis+2)%3]+=v;return p;
+        });
+        out.push({part,axis,side,vertices,c:axis===2&&side===1?c:back||c});
+      }
+    });
+    if(!out.length)throw Error('Empty character. Check the source portrait.');
+    return out;
+  }
+
+  function create(source=null,{color=null, cap=false}={}) {
+    if(color&&!/^#[0-9a-f]{6}$/i.test(color)) throw Error('Choose a six-digit hex color.');
+    const traits=source?.traits||{}, type=source?.collection==='cloaks'?'CLOAKS':traits.Type;
+    const model=source?engine.build(traits,source.pixels,color,cap):robot(color);
+    return {model,faces:surfaces(model,type),type, floating:!!model[5].floatingHead,
+      holding:type==='CLOAKS' && /^(Sword |Potion |Scythe)/.test(traits.Accessory||''),
+      name:source?source.collection+'-'+source.id:'Workshop Bot'};
+  }
+
+  function timeline(steps) {
+    if(!Array.isArray(steps)||!steps.length||steps.length>60)throw Error('Choose 1 to 60 shots.');
+    let duration=0;
+    const shots=steps.map(({motion,seconds})=>{
+      const index=motions.indexOf(motion);
+      if(index<0)throw Error('Unknown motion. Choose '+motions.join(', '));
+      if(!Number.isFinite(seconds)||seconds<.25||seconds>60)throw Error('Use 0.25 to 60 seconds per shot.');
+      let start=duration;duration+=seconds;
+      return {start,seconds,mode:Math.min(index,5),dance:Math.max(0,index-5),motion};
+    });
+    if(duration>60) throw Error('Keep the timeline to 60 seconds or less.');
+    return {shots,duration};
+  }
+  function sample(actor,track,t) {
+    let i=track.shots.length-1;
+    while(i>0&&track.shots[i].start>t)i--;
+    const shot=track.shots[Math.max(i,0)], elapsed=Math.max(0,t-shot.start);
+    const pose=(s,time)=>actor.floating?M.ghostPose(time,s.mode,s.dance):M.pose(time,s.mode,s.dance,actor.holding);
+    let current=pose(shot,elapsed);
+    if(i>0 && elapsed<.22){
+      const prior=track.shots[i-1],prev=pose(prior,prior.seconds);
+      const f=M.ease(elapsed/.22);
+      for(let k in current)current[k]=prev[k]*(1-f)+current[k]*f;
+    }
+    if(actor.floating)return M.ghostRig(current);
+    if(actor.type==='Snowman')return M.snowRig(current);
+    if(actor.type==='Balloon')return M.specialRig(actor.type,elapsed,shot.mode,shot.dance);
+    return M.rig(current,(actor.type==='Ghost'?.65:0)+.18*Math.sin(t*3));
+  }
+  function animated(actor,track,fps=24) {
+    if(!Number.isInteger(fps)||fps<1||fps>60)throw Error('Use 1 to 60 frames per second.');
+    const frames=Array.from({length:Math.round(track.duration*fps)+1},(_,i)=>sample(actor,track,i/fps));
+    return glb.encode({faces:actor.faces,frames,fps,name:actor.name});
+  }
+  // MagicaVoxel v150 stores a single color per cell in a rest pose.
+  function vox(parts) {
+    let colors=[],grid=new Map();
+    for(let p of parts)for(let [x,y,z,c] of p.cells.values()){
+      if(!colors.includes(c))colors.push(c);
+      grid.set([x,y,z].join(),[x+24,23-z,y,colors.indexOf(c)+1]);
+    }
+    if(colors.length>255) throw Error('Too many colors for VOX. Export GLB instead.');
+    const int=n=>[n&255,n>>8&255,n>>16&255,n>>24&255],str=s=>Array.from(s,c=>c.charCodeAt(0));
+    const chunk=(s,data)=>[...str(s),...int(data.length),...int(0),...data];
+    let rgba=new Array(1024).fill(0);
+    colors.forEach((c,i)=>rgba.splice(i*4,4,...c.slice(1).match(/../g).map(v=>parseInt(v,16)),255));
+    const body=[...chunk('SIZE',[48,48,48].flatMap(int)),...chunk('XYZI',[...int(grid.size),...[...grid.values()].flat()]),...chunk('RGBA',rgba)];
+    return new Uint8Array([...str('VOX '),...int(150),...str('MAIN'),...int(0),...int(body.length),...body]);
+  }
+  const kit={motions,create,timeline,sample,animated,vox};
+  if(node)module.exports=kit;
+  else globalThis.VoxelKit=kit;
+})();
+
+;
+// SPDX-License-Identifier: MIT
+// Orthographic software renderer, shared by Node and the browser.
+// Every exposed voxel side is a parallelogram. Inverting its two screen-space
+// edges gives coverage and depth at the pixel center without a triangle seam.
+(function () {
+  'use strict';
+  function renderer(w,h) {
+    if(!Number.isInteger(w)||!Number.isInteger(h)||Math.min(w,h)<1||w*h>9000000)
+      throw Error('Invalid frame size.');
+    const data=new Uint8ClampedArray(w*h*4),background=new Uint8ClampedArray(data.length);
+    const zbuf=new Float32Array(w*h);
+    const base=h*.829, cx=w*.5, scale=Math.min(w/43,h/56);
+    const rgb=new Map();
+    // Stage, horizon and recessed concentric lights. Fixed between frames.
+    for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p+=4){
+      const x=(i-cx)/scale,y=(j-base)/scale;
+      const light=Math.exp(-.002*x*x-.0013*(y+22)**2);
+      const warm=Math.exp(-.004*(x+13)**2-.006*(y+12)**2);
+      let r=14+light*26+warm*34,g=17+light*33+warm*14,b=26+light*48+warm*5;
+      const dx=Math.abs((i-cx)/scale/3-Math.round((i-cx)/scale/3));
+      const dy=Math.abs((j-h*.5)/scale/3-Math.round((j-h*.5)/scale/3));
+      if(dx*dx+dy*dy<.002){r+=16;g+=19;b+=20}
+      if(y>-5.5) {
+        const f=y+5.5,q=f+1;
+        const L=Math.exp(-.003*x*x-f*.2);
+        r=15+L*30;g=18+L*33;b=26+L*48;
+        const a=x*1.7/q, v=48/q;
+        if(Math.abs(a-Math.round(a))<.038/q*6||Math.abs(v-Math.round(v))<1.3/(q*q)){
+          r+=L*22;g+=L*24;b+=L*27;
+        }
+      }
+      const d=Math.hypot(x,y/.172), dn=Math.hypot(x,(y-.82)/.172);
+      const spill=Math.exp(-.035*(dn-16)**2)*Math.max(0, Math.min(1,y*.3));
+      r+=spill*70;g+=spill*38;b+=spill*4;
+      if(d<16 || dn<16){
+        const lit=y>0&&Math.hypot(x,(y-.49)/.172)<16&&Math.hypot(x,(y-.27)/.172)>16;
+        r=lit?255:16;g=lit?194:17;b=lit?25:22;
+      }
+      if(d<16){
+        let value=24+d*.95-y*2;
+        r=value;g=value+4;b=value+13;
+        if(d>15.84){r=133;g=140;b=158}
+        if(Math.abs(d-14.65)<.081){r=253;g=198;b=23}
+        if(d>13.5&&d<14.1&&Math.cos(Math.atan2(x,y/.172)*64)>.63){r=124;g=127;b=126}
+        const shade=.73*Math.exp(-.02*x*x-.7*y*y);
+        r*=1-shade;g*=1-shade;b*=1-shade;
+      }
+      background[p]=r; background[p+1]=g; background[p+2]=b; background[p+3]=255;
+    }
+    function draw(actor,bones,t,duration,camera='hero',angle=0) {
+      data.set(background);zbuf.fill(-Infinity);
+      const progress=Math.min(1,t/duration);
+      const yaw=angle+(camera==='orbit'?Math.PI*2*progress:
+        camera==='front'?0:-.42+.29*Math.sin(2*Math.PI*progress));
+      const cy=Math.cos(yaw),sy=Math.sin(yaw),pitch=camera==='front'?0:.135;
+      const cp=Math.cos(pitch),sp=Math.sin(pitch);
+      const axes=bones.map(b=>b.map(([x,y,z])=>{
+        const depth=z*cy-x*sy;
+        return [(x*cy+z*sy)*scale,(depth*sp-y*cp)*scale,depth*cp+y*sp];
+      }));
+      for(const {part,axis,side,vertices,c} of actor.faces){
+        const A=axes[part],N=A[axis+1];
+        if(N[2]*side<.000001) continue;
+        const [o,X,Y,Z]=A,[x,y,z]=vertices[0],U=A[(axis+1)%3+1],V=A[(axis+2)%3+1];
+        const u=U[0],v=U[1],s=V[0],r=V[1],inv=1/(u*r-s*v);
+        const left=cx+o[0]+x*X[0]+y*Y[0]+z*Z[0]-.5;
+        const top=base+o[1]+x*X[1]+y*Y[1]+z*Z[1]-.5;
+        const d=o[2]+x*X[2]+y*Y[2]+z*Z[2];
+        const x0=Math.max(0,Math.ceil(left+Math.min(0,u)+Math.min(0,s)-.00001));
+        const x1=Math.min(w-1,Math.floor(left+Math.max(0,u)+Math.max(0,s)+.00001));
+        const y0=Math.max(0,Math.ceil(top+Math.min(0,v)+Math.min(0,r)-.00001));
+        const y1=Math.min(h-1,Math.floor(top+Math.max(0,v)+Math.max(0,r)+.00001));
+        const norm=side/Math.hypot(N[0]/scale,N[1]/scale,N[2]);
+        const nx=N[0]/scale*norm,ny=-N[1]/scale*norm,nz=N[2]*norm;
+        const L=.64+.33*nz+.36*ny-.14*nx, rim=Math.max(0,nx)**3;
+        let col=rgb.get(c);
+        if(!col){const n=parseInt(c.slice(1),16);col=[n>>16,(n>>8)&255,n&255];rgb.set(c,col)}
+        const red=col[0]*L+18*rim+4*ny,green=col[1]*L+14*rim+4*ny,blue=col[2]*L+7*rim+9*(1-nz);
+        for(let j=y0;j<=y1;j++) {
+          let a=((x0-left)*r-(j-top)*s)*inv, b=((j-top)*u-(x0-left)*v)*inv;
+          for(let i=x0,k=j*w+x0;i<=x1;i++,k++,a+=r*inv,b-=v*inv) {
+            if(a<-.000001||a>1.000001||b<-.000001||b>1.000001)continue;
+            const depth=d+a*U[2]+b*V[2];
+            if(depth<=zbuf[k])continue;
+            zbuf[k]=depth;
+            const p=k*4;data[p]=red;data[p+1]=green;data[p+2]=blue;
+          }
+        }
+      }
+      if(actor.model[5].ember){
+        const [x,y,z]=actor.model[5].ember, [o,X,Y,Z]=axes[5];
+        for(let k=0;k<7;k++){
+          const age=(t*.58+k/7)%1,drift=age*(2.4+.85*Math.sin(age*8-t*2));
+          const px=cx+o[0]+x*X[0]+y*Y[0]+z*Z[0]+drift*scale*(cy+.65*sy);
+          const py=base+o[1]+x*X[1]+y*Y[1]+z*Z[1]-(.42+age*8)*scale;
+          const sz=(.17+.29*age)*scale;
+          for(let j=Math.max(0,Math.round(py-sz));j<Math.min(h,py+sz);j++)
+            for(let i=Math.max(0,Math.round(px-sz));i<Math.min(w,px+sz);i++)
+              for(let n=0;n<3;n++){const p=(j*w+i)*4+n;data[p]+=(215-data[p])*.68*(1-age)}
+        }
+      }
+      return data;
+    }
+    return draw;
+  }
+  if(typeof module!=='undefined')module.exports={renderer};
+  else globalThis.VoxelRender={renderer};
+})();
+
+;
+// SPDX-License-Identifier: MIT
+// One holder-authorized character per request. No metadata-supplied URL is followed.
+(function () {
+  'use strict';
+
+  const sources = {
+    nakamigos: {
+      label: 'Nakamigos', folder: 'metadata',
+      path: 'linxinglu/nakamigos-unofficial/ac58212264beb4b5fcb2abc69b5f20cdacc3ac04'
+    },
+    cloaks: {
+      label: 'CLOAKS', folder: 'json',
+      path: 'linxinglu/nakamigos-cloaks/9ff9523528f190e897e837ee1c52d5dcaa33e178'
+    }
+  };
+  const imageLimit = 4 * 1024 * 1024;
+  const metadataLimit = 64 * 1024;
+  function check(collection, id, options) {
+    if (options?.authorized !== true) throw Error('Confirm you hold this token or have permission for this use.');
+    if (collection !== 'nakamigos' && collection !== 'cloaks') throw Error('Choose nakamigos or cloaks.');
+    if (!Number.isInteger(id) || id < 0 || id > 19999) throw Error('Use a numeric ID from 0 to 19999.');
+    return sources[collection];
+  }
+
+  function traitsFrom(collection, id, meta) {
+    const label = sources[collection].label + ' #' + id;
+    if (meta?.name !== label) throw Error('Expected metadata for ' + label + '.');
+    if (!Array.isArray(meta.attributes) || meta.attributes.length > 64) throw Error('Invalid character attributes.');
+    const traits = {};
+    const isSafe = s => typeof s === 'string' && s.trim().length > 0 && s.length <= 128 &&
+      !/[\x00-\x1f\x7f]/.test(s) && !(s in Object.prototype) && s !== 'prototype';
+    for (const item of meta.attributes) {
+      const key = item?.trait_type, value = item?.value;
+      if (!isSafe(key) || Object.hasOwn(traits, key) || (!isSafe(value) && !Number.isSafeInteger(value))) {
+        throw Error('Invalid or duplicate character trait.');
+      }
+      traits[key] = value;
+    }
+    if (typeof traits.Type !== 'string' ||
+        (collection === 'cloaks') !== Object.hasOwn(traits, 'Power/Strength')) {
+      throw Error('Character traits do not match this collection.');
+    }
+    return traits;
+  }
+
+  // The two archives use non-interlaced 8-bit RGB or RGBA. Check bounds before
+  // any decoding and discard ancillary chunks, including embedded profiles.
+  const crcTable = Uint32Array.from({length: 256}, (_, n) => {
+    for (let k = 0; k < 8; k++) n = n & 1 ? (n >>> 1) ^ 0xedb88320 : n >>> 1;
+    return n;
+  });
+  function inspect(bytes) {
+    if (!(bytes instanceof Uint8Array) || bytes.length < 57 || bytes.length > imageLimit ||
+        [137,80,78,71,13,10,26,10].some((b, i) => bytes[i] !== b)) {
+      throw Error('Provide a PNG portrait up to 4 MiB.');
+    }
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const size = dv.getUint32(16);
+    if (size < 24 || size > 4096 || size !== dv.getUint32(20) ||
+        bytes[24] !== 8 || ![2, 6].includes(bytes[25]) || bytes[26] || bytes[27] || bytes[28]) {
+      throw Error('Use a square non-interlaced 8-bit RGB or RGBA PNG, 24 to 4096 pixels wide.');
+    }
+    const parts = [bytes.subarray(0, 8)], compressed = [];
+    for (let p = 8, count = 0; p + 12 <= bytes.length && count++ < 4096;) {
+      const end = p + 12 + dv.getUint32(p);
+      if (end > bytes.length) break;
+      const tag = String.fromCharCode(...bytes.subarray(p + 4, p + 8));
+      let crc = -1;
+      for (let i = p + 4; i < end - 4; i++) crc = crcTable[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+      if ((~crc >>> 0) !== dv.getUint32(end - 4)) throw Error('Damaged PNG checksum.');
+      if (p === 8 && (tag !== 'IHDR' || end !== 33)) throw Error('Invalid PNG header.');
+      if (tag === 'IDAT') compressed.push(bytes.subarray(p + 8, end - 4));
+      if (p === 8 || tag === 'IDAT' || tag === 'IEND') parts.push(bytes.subarray(p, end));
+      else if ((tag !== 'PLTE' && /^[A-Z]/.test(tag)) || tag === 'acTL' || tag === 'tRNS') {
+        throw Error('Unsupported PNG chunk. Use a static, opaque portrait.');
+      }
+      if (tag === 'IEND') {
+        if (end !== bytes.length || end !== p + 12 || !compressed.length) break;
+        return {size, channels: bytes[25] === 6 ? 4 : 3, parts, compressed};
+      }
+      p = end;
+    }
+    throw Error('Incomplete PNG portrait.');
+  }
+
+  function paeth(a, b, c) {
+    const da = Math.abs(b - c), db = Math.abs(a - c), dc = Math.abs(a + b - 2*c);
+    return da <= db && da <= dc ? a : db <= dc ? b : c;
+  }
+
+  function nodePixels({size, channels, compressed}) {
+    const stride = 1 + channels * size;
+    let raw;
+    try {
+      raw = require('node:zlib').inflateSync(Buffer.concat(compressed), {maxOutputLength: size * stride});
+    } catch {
+      throw Error('Could not decompress the portrait PNG.');
+    }
+    if (raw.length !== stride * size) throw Error('Incomplete PNG scanlines.');
+    for (let start = 0; start < raw.length; start += stride) {
+      const filter = raw[start];
+      if (!filter) continue;
+      if (filter > 4) throw Error('Invalid PNG scanline filter.');
+      for (let i = start + 1; i < start + stride; i++) {
+        const left = i > start + channels;
+        const a = left ? raw[i - channels] : 0;
+        const b = start ? raw[i - stride] : 0;
+        const c = left && start ? raw[i - stride - channels] : 0;
+        raw[i] += filter === 1 ? a : filter === 2 ? b : filter === 3 ? (a+b) >> 1 : paeth(a,b,c);
+      }
+    }
+    return sample(size, channels, raw, stride, 1);
+  }
+
+  async function browserPixels({size, parts}) {
+    const bitmap = await createImageBitmap(new Blob(parts, {type: 'image/png'}), {colorSpaceConversion: 'none'});
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d', {willReadFrequently: true});
+      ctx.drawImage(bitmap, 0, 0);
+      return sample(size, 4, ctx.getImageData(0, 0, size, size).data, size * 4, 0);
+    } finally {
+      bitmap.close();
+    }
+  }
+
+  function sample(size, channels, bytes, stride, offset) {
+    const center = n => Math.floor((n + .5) * size / 24);
+    return Array.from({length: 576}, (_, i) => {
+      const p = offset + center(i % 24) * channels + center(Math.floor(i / 24)) * stride;
+      if (channels === 4 && bytes[p+3] !== 255) throw Error('Use the original portrait with its opaque background.');
+      const rgb = (bytes[p] << 16) | (bytes[p+1] << 8) | bytes[p+2];
+      return '#' + rgb.toString(16).padStart(6, '0');
+    });
+  }
+
+  async function decode(collection, id, meta, png, options) {
+    check(collection, id, options);
+    const traits = traitsFrom(collection, id, meta);
+    const parsed = inspect(png);
+    const pixels = typeof document === 'undefined' ? nodePixels(parsed) : await browserPixels(parsed);
+    return {collection, id, traits, pixels};
+  }
+
+  async function read(url, cap) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(url, {
+        signal: controller.signal, redirect: 'error', credentials: 'omit',
+        referrerPolicy: 'no-referrer', cache: 'no-store'
+      });
+      if (!response.ok || !response.body) throw Error('Mirror returned HTTP ' + response.status + '.');
+      if (Number(response.headers.get('content-length')) > cap) throw Error('Source file is too large.');
+      const reader = response.body.getReader();
+      const data = new Uint8Array(cap);
+      let n = 0;
+      for (;;) {
+        const {value, done} = await reader.read();
+        if (done) return data.subarray(0, n);
+        if (n + value.length > cap) throw Error('Source file is too large.');
+        data.set(value, n);
+        n += value.length;
+      }
+    } catch (error) {
+      throw Error('Could not read the GitHub mirror. Check your connection or use local files. ' + error.message);
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
+    }
+  }
+
+  async function load(collection, id, options) {
+    const source = check(collection, id, options);
+    const base = 'https://raw.githubusercontent.com/' + source.path + '/';
+    const bytes = await read(base + source.folder + '/' + id, metadataLimit);
+    let meta;
+    try {
+      meta = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes));
+    } catch {
+      throw Error('The mirror returned invalid JSON metadata.');
+    }
+    traitsFrom(collection, id, meta);
+    const png = await read(base + 'images/' + id + '.png', imageLimit);
+    return decode(collection, id, meta, png, options);
+  }
+
+  globalThis.VoxelSource = {load, decode};
+  if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.VoxelSource;
+})();
+
+;
+// SPDX-License-Identifier: MIT
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const K=globalThis.VoxelKit, canvas=$('stage'), ctx=canvas.getContext('2d',{alpha:false});
+  const draw=VoxelRender.renderer(canvas.width,canvas.height);
+  const saves=[...document.querySelectorAll('[data-save]')];
+  const choices=[...document.querySelectorAll('[data-key]')];
+  const dyes=[...document.querySelectorAll('.swatch')];
+  const name=()=>collection==='nakamigos'?'Nakamigos':'CLOAKS';
+  let source=null,actor=K.create(),collection='demo',revision=0,angle=0,dye=null,track;
+  let play=!matchMedia('(prefers-reduced-motion: reduce)').matches, time=0, last=0, drag=null, busy=false;
+  const recordingType=window.MediaRecorder&&canvas.captureStream&&
+    ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  const allowed=()=>collection==='demo'||(source&&$('allow').checked&&$('export').checked);
+  function sync(){
+    for(const el of saves)el.disabled=busy||!allowed()||(el.dataset.save==='video'&&!recordingType);
+    $('load').disabled=busy||!$('allow').checked;
+    $('play').textContent=play?'Ⅱ':'▶';
+    $('play').setAttribute('aria-label',play?'Pause':'Play');
+  }
+  function paint(){
+    const frame=draw(actor,K.sample(actor,track,time),time,track.duration,$('camera').value,angle);
+    ctx.putImageData(new ImageData(frame,canvas.width,canvas.height),0,0);
+    $('clock').value=time.toFixed(1)+' / '+track.duration.toFixed(1);
+    $('scrub').value=Math.round(1000*time/track.duration);
+  }
+  function tick(ms){
+    if(play&&ms-last>=1000/30){
+      time=(time+Math.min(.12,(ms-last)/1000))%track.duration; last=ms;paint();
+    }
+    requestAnimationFrame(tick);
+  }
+  function updateTrack(){
+    time=0;track=K.timeline([{motion:$('action').value,seconds:Number($('seconds').value)}]);
+    $('status').textContent='';paint();sync();
+  }
+  function build(){
+    actor=K.create(source,{color:dye,cap:$('cap').checked});
+    $('name').textContent=source?name()+' #'+source.id:'Workshop Bot';
+    $('info').textContent=source?source.traits.Type:'Original demo';
+    $('colors').hidden=actor.floating;
+    $('hat').hidden=actor.type!=='Ghost'||actor.floating;
+    dyes.forEach(el=>el.setAttribute('aria-pressed',String((el.dataset.dye||null)===dye)));
+    paint();
+  }
+  function invalidate(){
+    revision++;source=null;dye=null;angle=0;
+    $('export').checked=$('cap').checked=false;
+    $('traits').hidden=$('permission').hidden=true;
+    $('traits').querySelector('dl').replaceChildren();
+    $('error').textContent=$('status').textContent='';
+    $('load').textContent='Load character';
+    $('network').textContent=$('local').open?'Both files stay in this browser.':'Loads this ID from a community archive on GitHub. No wallet connection.';
+    build();sync();
+  }
+  choices.forEach(el=>el.onclick=()=>{
+    collection=el.dataset.key;
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('tip').hidden=collection!=='demo';$('holder').hidden=collection==='demo';
+    $('terms').href='https://nakamigos.io/#'+(collection==='cloaks'?'cloaks-licenseterms':'licenseterms');
+    $('allow').checked=false;$('token').value=$('picture').value=$('metadata').value='';
+    $('local').open=false;invalidate();
+  });
+  for(const el of [$('token'),$('picture'),$('metadata')])el.oninput=()=>{$('allow').checked=false;invalidate()};
+  $('local').ontoggle=invalidate;
+  $('allow').onchange=invalidate;$('export').onchange=sync;
+  $('holder').onsubmit=async e=>{
+    e.preventDefault();if(!$('allow').checked||busy)return;
+    invalidate();
+    const raw=$('token').value, id=Number(raw), v=revision;
+    if(!/^\d{1,5}$/.test(raw)||id>19999){$('error').textContent='Enter an ID from 0 to 19999.';return}
+    $('load').disabled=true;$('load').textContent='Loading…';
+    try {
+      let record;
+      if($('local').open){
+        const png=$('picture').files[0],metadata=$('metadata').files[0];
+        if(!png||!metadata||png.size>4194304||metadata.size>65536)throw Error('Select a PNG up to 4 MiB and metadata up to 64 KiB.');
+        record=await VoxelSource.decode(collection,id,JSON.parse(await metadata.text()),new Uint8Array(await png.arrayBuffer()),{authorized:true});
+      }else record=await VoxelSource.load(collection,id,{authorized:true});
+      if(revision!==v)return;
+      source=record;build();
+      $('permit').textContent='I have the right to export and use '+name()+' #'+id+' for my project.';
+      $('permission').hidden=$('traits').hidden=false;
+      const dl=$('traits').querySelector('dl');
+      for(const [k,val] of Object.entries(source.traits)){
+        const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=val;dl.append(dt,dd);
+      }
+      $('network').textContent='Loaded '+name()+' #'+id+'. Review the character before exporting.';
+    }catch(err){if(v===revision){source=null;build();$('error').textContent=err.message}}
+    finally{if(v===revision){$('load').textContent='Load character';sync()}}
+  };
+  dyes.forEach(el=>el.onclick=()=>{dye=el.dataset.dye||null;build()});
+  $('cap').onchange=build;
+  $('action').onchange=$('seconds').onchange=updateTrack;
+  $('camera').onchange=$('reset').onclick=()=>{angle=0;paint()};
+  $('play').onclick=()=>{play=!play;last=performance.now();sync()};
+  $('scrub').oninput=()=>{play=false;time=track.duration*Number($('scrub').value)/1000;paint();sync()};
+  canvas.onpointerdown=e=>{if(!busy){drag=e.clientX;canvas.setPointerCapture(e.pointerId)}};
+  canvas.onpointermove=e=>{if(drag!==null&&!busy){angle+=(e.clientX-drag)*.016;drag=e.clientX;paint()}};
+  canvas.onlostpointercapture=()=>drag=null;
+  canvas.onkeydown=e=>{if(!busy&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowLeft'?-.18:.18;paint()}};
+  function video(){
+    const stream=canvas.captureStream(30);
+    return new Promise((resolve,reject)=>{
+      const parts=[];
+      let rec,timer;
+      const close=()=>{clearTimeout(timer);stream.getTracks().forEach(t=>t.stop())};
+      try{
+        rec=new MediaRecorder(stream,{mimeType:recordingType,videoBitsPerSecond:5500000});
+        rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+        rec.onerror=()=>{close();reject(Error('Recording failed. Use the local MP4 command.'))};
+        rec.onstop=()=>{close();resolve(new Blob(parts,{type:recordingType.split(';')[0]}))};
+        time=0;paint();rec.start();last=performance.now();play=true;
+        timer=setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},track.duration*1000);
+      }catch(err){close();reject(err)}
+    });
+  }
+  for(const el of saves)el.onclick=async e=>{
+    if(!e.isTrusted||busy||!allowed())return;
+    const rev=revision, mode=el.dataset.save, initial=play;
+    const controls=[...document.querySelectorAll('main input,main button, main select, #prompt')].filter(b=>!b.disabled);
+    busy=true;controls.forEach(b=>b.disabled=true);
+    $('status').textContent=mode==='video'?'Recording… Keep this tab in view.':'Preparing file…';
+    try{
+      let blob,ext=mode;
+      if(mode==='glb')blob=new Blob([K.animated(actor,track)],{type:'model/gltf-binary'});
+      if(mode==='vox')blob=new Blob([K.vox(actor.model)],{type:'application/octet-stream'});
+      if(mode==='png')blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(mode==='video'){blob=await video();ext=blob.type==='video/mp4'?'mp4':'webm'}
+      if(!blob||blob.size<32||rev!==revision||!allowed())throw Error('Save stopped. Review your character and try again.');
+      const a=document.createElement('a');
+      a.download=actor.name.replaceAll(' ','-')+'-'+$('action').value+'.'+ext;
+      const url=URL.createObjectURL(blob);a.href=url;document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      $('status').textContent='Download requested for '+a.download;
+    }catch(err){$('status').textContent=err.message}
+    finally{play=initial;busy=false;controls.forEach(b=>b.disabled=false);sync()}
+  };
+  $('prompt').onclick=()=>{
+    const cast=source?name()+' #'+source.id:'the offline Workshop Bot';
+    const extras=[dye?'Use outfit color '+dye+'.':'',$('cap').checked?'Keep the backward cap.':''].filter(Boolean).join(' ');
+    $('text').value='Use https://github.com/VZeroArcade/NAKAMIGOS-CLOAKS-VOXEL-LAB and read AGENTS.md. Animate '+cast+' with the '+$('action').value+' motion for '+track.duration+' seconds. Use the '+$('camera').value+' camera. '+(extras?extras+' ':'')+(source?'Confirm my rights before loading the ID. ':'')+'Show me a preview frame, then export an animated GLB and a vertical 1080×1920 MP4 locally. Keep the files private.';
+    $('copy').textContent='Copy prompt';$('guide').showModal();
+  };
+  $('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText($('text').value);$('copy').textContent='Copied'}
+    catch{$('text').focus();$('text').select();$('copy').textContent='Select Copy'}
+  };
+  $('close').onclick=()=>$('guide').close();
+  if(!recordingType)document.querySelector('[data-save=video]').textContent='Video via CLI';
+  window.addEventListener('pageshow',e=>{if(e.persisted){$('allow').checked=false;invalidate()}});
+  updateTrack();requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
