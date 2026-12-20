@@ -1,0 +1,23 @@
+# Keep personal inputs, outputs and editor files out of Git.
+private/
+renders/
+inputs/
+*.glb
+*.vox
+*.mp4
+*.webm
+*.blend*
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.webp
+*.png
+!docs/bot.png
+!docs/vzero.png
+*.json
+!examples/*.json
+*.env*
+node_modules/
+__pycache__/
+.DS_Store
