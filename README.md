@@ -2,20 +2,22 @@
 
 **A community animation kit for Nakamigos and CLOAKS holders, built by VZero Arcade.**
 
+**[Open Voxel Lab in your browser](https://vzeroarcade.github.io/NAKAMIGOS-CLOAKS-VOXEL-LAB/)** · [Download the complete kit](https://github.com/VZeroArcade/NAKAMIGOS-CLOAKS-VOXEL-LAB/archive/refs/heads/main.zip) · [Agent instructions](AGENTS.md) · [Blender guide](docs/blender.md)
+
 Give a character a wave, a running start or a dance break. Save a clip for your feed or take an animated model into Blender. Try the Workshop Bot with no account, wallet or installation.
 
 <img src="docs/bot.png" width="275" alt="The yellow Workshop Bot mid-dance on the Voxel Lab stage">
 
-[Download the complete kit](https://github.com/VZeroArcade/NAKAMIGOS-CLOAKS-VOXEL-LAB/archive/refs/heads/main.zip) · [Agent instructions](AGENTS.md) · [Blender guide](docs/blender.md)
-
 ## Start in your browser
 
-1. Save [Voxel-Lab.html](Voxel-Lab.html) using GitHub’s **Download raw file** button. Open the saved file in a current desktop browser. You can also download the whole repository with **Code → Download ZIP**, extract it and open **Voxel-Lab.html**.
-2. The demo starts offline. Choose **Nakamigos** or **CLOAKS**, enter your ID (0–19999), confirm your rights and press **Load character**. If GitHub’s archive is unavailable, open **Use local PNG + metadata instead** and select your original files.
+1. [Open Voxel Lab](https://vzeroarcade.github.io/NAKAMIGOS-CLOAKS-VOXEL-LAB/). The Workshop Bot is ready to try.
+2. Choose **Nakamigos** or **CLOAKS**, enter your ID (0–19999), confirm your rights and press **Load character**. If the community archive is unavailable, open **Use local PNG + metadata instead** and select your original files.
 3. Choose a motion and a camera. Drag to turn the character. Pause and scrub to inspect the details.
 4. Confirm your export rights. Choose **Save video** or **Animated GLB**. Keep the tab visible while recording. Video support varies by browser. Use the command below for a consistent MP4.
 
-**Agent prompt** copies directions based on the current selection. Give your coding agent the repository link or extracted folder too. The browser demo itself makes no AI calls.
+**Agent prompt** opens directions with the repository link and your current scene settings. Select **Copy prompt** and paste it into your coding agent. The browser app itself makes no AI calls.
+
+For an offline copy, save [Voxel-Lab.html](Voxel-Lab.html) using GitHub’s **Download raw file** button. Open the saved file in a current desktop browser. The demo works offline. For your own character, have a local portrait and metadata ready or go online to load an ID.
 
 ## Try this with your agent
 
